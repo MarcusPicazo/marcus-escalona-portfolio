@@ -223,6 +223,50 @@
         ]
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Claude Skills by Marcus Escalona",
+        "url": "https://github.com/MarcusPicazo/claude-skills",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "landing-cinematica",
+              "description": "Scroll-driven animated landing pages in two styles: product / startup and cinematic walkthrough.",
+              "codeRepository": "https://github.com/MarcusPicazo/claude-skills/tree/main/landing-cinematica",
+              "license": "https://opensource.org/licenses/MIT",
+              "isAccessibleForFree": true,
+              "author": {
+                "@type": "Person",
+                "name": "Marcus Escalona",
+                "url": "https://marcusescalona.art"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "experiencia-3d-educativa",
+              "description": "Turns a class topic into an interactive 3D web experience with a quiz.",
+              "codeRepository": "https://github.com/MarcusPicazo/claude-skills/tree/main/experiencia-3d-educativa",
+              "license": "https://opensource.org/licenses/MIT",
+              "isAccessibleForFree": true,
+              "author": {
+                "@type": "Person",
+                "name": "Marcus Escalona",
+                "url": "https://marcusescalona.art"
+              }
+            }
+          }
+        ]
+      }
+    </script>
     <!-- JSON-LD:END -->
 
   </head>
@@ -235,7 +279,7 @@
       <div class="preloader-role" id="pl-role">PRODUCT ENGINEER</div>
     </div>
 
-    <div id="about-modal" data-lenis-prevent>
+    <div id="about-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true" tabindex="-1">
       <div class="fluid-bg">
         <div class="fluid-blob blob-1"></div>
         <div class="fluid-blob blob-2"></div>
@@ -243,17 +287,17 @@
       </div>
       <canvas id="about-particles"></canvas>
       <div class="about-wrapper">
-        <div class="close-about-btn animated-underline" id="close-about-btn">
-          <div style="opacity: 0; visibility: hidden; display: flex; gap: 8px">
+        <button type="button" class="close-about-btn animated-underline" id="close-about-btn">
+          <span style="opacity: 0; visibility: hidden; display: flex; gap: 8px" aria-hidden="true">
             <span class="about-x-icon">✕</span><span class="about-btn-text">CLOSE</span>
-          </div>
-          <div class="layer base-layer">
+          </span>
+          <span class="layer base-layer">
+            <span class="about-x-icon" aria-hidden="true">✕</span><span class="about-btn-text">CLOSE</span>
+          </span>
+          <span class="layer hover-layer" aria-hidden="true">
             <span class="about-x-icon">✕</span><span class="about-btn-text">CLOSE</span>
-          </div>
-          <div class="layer hover-layer">
-            <span class="about-x-icon">✕</span><span class="about-btn-text">CLOSE</span>
-          </div>
-        </div>
+          </span>
+        </button>
         <div class="about-hero">
           <div class="about-hero-text">
             <span class="about-kicker lang-wipe-target" id="about-title">About Me</span>
@@ -446,6 +490,39 @@
       </div>
     </div>
 
+    <div id="resources-modal" class="site-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="res-title" aria-hidden="true">
+      <div class="fluid-bg">
+        <div class="fluid-blob blob-1"></div>
+        <div class="fluid-blob blob-2"></div>
+        <div class="fluid-blob blob-3"></div>
+      </div>
+      <canvas id="resources-particles"></canvas>
+      <div class="about-wrapper resources-wrapper">
+        <button type="button" class="close-about-btn animated-underline" id="close-resources-btn">
+          <span style="opacity: 0; visibility: hidden; display: flex; gap: 8px" aria-hidden="true">
+            <span class="about-x-icon">✕</span><span class="about-btn-text">CLOSE</span>
+          </span>
+          <span class="layer base-layer">
+            <span class="about-x-icon" aria-hidden="true">✕</span><span class="about-btn-text">CLOSE</span>
+          </span>
+          <span class="layer hover-layer" aria-hidden="true">
+            <span class="about-x-icon">✕</span><span class="about-btn-text">CLOSE</span>
+          </span>
+        </button>
+        <div class="res-hero">
+          <span class="about-kicker lang-wipe-target" id="res-kicker">Resources</span>
+          <h2 class="about-headline lang-wipe-target" id="res-title" tabindex="-1" data-modal-focus>Claude Skills</h2>
+          <p class="about-lead lang-wipe-target" id="res-intro"></p>
+          <p class="res-note lang-wipe-target" id="res-note"></p>
+        </div>
+        <div class="res-grid" id="res-grid"></div>
+        <a class="res-repo-link animated-underline" id="res-repo-link" href="https://github.com/MarcusPicazo/claude-skills" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          <span class="lang-wipe-target" id="res-repo-text">Full repository on GitHub</span><span class="res-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
     <div class="bg-layer"></div>
     <div class="giant-text-layer" id="giant-layer"><h1 id="dynamic-title">EBVG</h1></div>
 
@@ -459,6 +536,7 @@
           </a>
           <div class="lang-options" id="lang-options-container"></div>
         </div>
+        <a href="#" class="nav-info lang-wipe-target animated-underline" id="open-resources-btn" aria-haspopup="dialog" aria-controls="resources-modal">Resources</a>
         <a href="#" class="nav-info lang-wipe-target animated-underline" id="open-about-btn">About Me</a>
       </div>
     </header>
@@ -562,7 +640,7 @@
       <li><a href="https://marcuspicazo.github.io/3d-world-explorer-ebvg/">ATLAS</a></li>
       <li><a href="https://marcuspicazo.github.io/cit-sync/">CIT SYNC</a></li>
       <li><a href="https://marcuspicazo.github.io/solar-system-ebvg/">SOLAR SYSTEM</a></li>
-      <li><a href="undefined">BODEGA ABIERTA</a></li>
+      <li>BODEGA ABIERTA</li>
       <li><a href="https://marcuspicazo.github.io/lava-parkour-game-EBVG/">LAVA EBVG</a></li>
       <li><a href="https://marcuspicazo.github.io/ebvg-hoot/">EBVG HOOT</a></li>
       <li><a href="https://apptaylor.com/app/taylor-v0.1.0.apk">TAYLOR APP</a></li>
@@ -572,6 +650,8 @@
       <li><a href="https://marcuspicazo.github.io/dna-journey-ebvg/">DNA STRUCTURE</a></li>
       <li><a href="https://marcuspicazo.github.io/3d-student-portfolio/">STUDENT ARCADE</a></li>
       <li><a href="https://nimio-levels.netlify.app/login">NIMIO LEVELS</a></li>
+      <li><a href="https://github.com/MarcusPicazo/claude-skills/tree/main/landing-cinematica">Claude skill: landing-cinematica</a></li>
+      <li><a href="https://github.com/MarcusPicazo/claude-skills/tree/main/experiencia-3d-educativa">Claude skill: experiencia-3d-educativa</a></li>
     </ul>
   </noscript>
   <!-- NOSCRIPT-PROJECTS:END -->

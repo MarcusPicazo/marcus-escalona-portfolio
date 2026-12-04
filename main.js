@@ -25,7 +25,7 @@ const allLangsConfig = [
 
 const translations = {
   en: {
-    role: "PRODUCT ENGINEER", aboutBtn: "About Me", aboutTitle: "About Me", techTitle: "Tech Stack", langTitle: "Languages & Communication",
+    role: "PRODUCT ENGINEER", resBtn: "Resources", resKicker: "Resources", resTitle: "Claude Skills", resIntro: "Claude skills I built from my real projects in production, shared for free with other developers.", resNote: "The skills are written in Spanish; Claude understands them and builds the result in any language you ask for.", resWhat: "What it does", resExample: "Example request", resInstall: "Install (macOS / Linux)", resInstallHint: "Then start a new Claude Code session so the skill is loaded.", resCopy: "Copy", resCopied: "Copied", resCopyFail: "Select and copy", resLicense: "MIT License", resGithub: "View on GitHub", resRepo: "Full repository on GitHub", resNewTab: "opens in a new tab", aboutBtn: "About Me", aboutTitle: "About Me", techTitle: "Tech Stack", langTitle: "Languages & Communication",
     techCat1: "Frontend & Core", techCat2: "AI / LLM & Voice", techCat3: "Integrations & APIs", techCat4: "Cloud & Backend", techCat5: "3D & Performance", techCat6: "Tools & Workflow", techCat7: ".NET Backend", techCat8: "Testing & DevOps", aboutHeadline: "Building products end to end — from the first conversation to production.", aboutMeta: ["Mexico City","Hybrid CDMX / Remote","EN · ES native"], aboutStats: ["Years of experience","Users on platforms I lead","Projects in this portfolio","Languages"], aboutNow: "What I build now", aboutHow: "How I work", expTitle: "Experience", eduTitle: "Education & Certifications",
     contextText: "SELECTED WORK<br>Full-Stack · AI & Voice<br>Real-time 3D · Interactive Products",
     aboutText: "I am a British-Mexican Product & Forward Deployed Engineer with 6+ years across product, systems and infrastructure engineering, and I have taken several products from zero to production. I own problems end to end: scoping with non-technical stakeholders, designing the architecture, building in React, TypeScript, Node.js and Python, integrating third-party APIs and shipping. My background in physics and music shapes how I work: I approach data and systems with scientific rigor, and interfaces with creativity and fluidity.<br><br>I lead engineering for a platform suite used by 500+ students and staff — from real-time multiplayer games to in-browser 3D learning environments — and I build independent products: Tezontle 3D, a real-time 3D sales platform for real-estate developers that I founded and run as CTO; and Taylor, a safe-mobility platform for women that I co-founded and run as CTO and developer. I am also developing Bodega Abierta, an open-source warehouse system for Mexican food banks.<br><br>On the backend side I build C# / ASP.NET Core APIs with EF Core and SQL Server — the multi-tenant core of Bodega Abierta and the CIT-Sync Rules API — covered by automated tests and CI. I work AI-native, directing agentic tools like Claude Code to ship fast without trading off quality. I am open to hybrid (CDMX) or remote roles. This is the ecosystem I work with:",
@@ -33,7 +33,7 @@ const translations = {
     skills: { en: { name: "English", lvl: "Native" }, es: { name: "Spanish", lvl: "Native" }, it: { name: "Italian", lvl: "B2" }, ca: { name: "Catalan", lvl: "B2" } },
   },
   es: {
-    role: "PRODUCT ENGINEER", aboutBtn: "Sobre Mí", aboutTitle: "Sobre Mí", techTitle: "Tecnologías", langTitle: "Idiomas y Comunicación",
+    role: "PRODUCT ENGINEER", resBtn: "Recursos", resKicker: "Recursos", resTitle: "Claude Skills", resIntro: "Skills de Claude que construí a partir de mis proyectos reales en producción y que comparto gratis con otros desarrolladores.", resNote: "Las skills están escritas en español; Claude las entiende y construye el resultado en el idioma que le pidas.", resWhat: "Qué hace", resExample: "Ejemplo de pedido", resInstall: "Instalación (macOS / Linux)", resInstallHint: "Después abre una sesión nueva de Claude Code para que la skill se cargue.", resCopy: "Copiar", resCopied: "Copiado", resCopyFail: "Selecciona y copia", resLicense: "Licencia MIT", resGithub: "Ver en GitHub", resRepo: "Repositorio completo en GitHub", resNewTab: "se abre en otra pestaña", aboutBtn: "Sobre Mí", aboutTitle: "Sobre Mí", techTitle: "Tecnologías", langTitle: "Idiomas y Comunicación",
     techCat1: "Frontend y Core", techCat2: "IA / LLM y Voz", techCat3: "Integraciones y APIs", techCat4: "Nube y Backend", techCat5: "3D y Rendimiento", techCat6: "Herramientas y Flujo de trabajo", techCat7: "Backend .NET", techCat8: "Pruebas y DevOps", aboutHeadline: "Construyo productos de punta a punta: de la primera conversación a producción.", aboutMeta: ["Ciudad de México","Híbrido CDMX / Remoto","EN · ES nativo"], aboutStats: ["Años de experiencia","Usuarios en plataformas que dirijo","Proyectos en este portafolio","Idiomas"], aboutNow: "Lo que construyo hoy", aboutHow: "Cómo trabajo", expTitle: "Experiencia", eduTitle: "Formación y Certificaciones",
     contextText: "TRABAJO DESTACADO<br>Full-Stack · IA y Voz<br>3D en Tiempo Real · Productos Interactivos",
     aboutText: "Soy un Product & Forward Deployed Engineer británico-mexicano con más de 6 años en ingeniería de producto, sistemas e infraestructura, y he llevado varios productos de cero a producción. Me hago cargo de los problemas de punta a punta: defino el alcance con personas no técnicas, diseño la arquitectura, desarrollo en React, TypeScript, Node.js y Python, integro APIs de terceros y lo pongo en producción. Mi formación en física y música marca mi forma de trabajar: abordo los datos y los sistemas con rigor científico, y las interfaces con creatividad y fluidez.<br><br>Dirijo la ingeniería de una suite de plataformas con más de 500 usuarios —desde juegos multijugador en tiempo real hasta entornos de aprendizaje 3D en el navegador— y construyo productos independientes: Tezontle 3D, una plataforma 3D en tiempo real para vender preventas inmobiliarias que fundé y dirijo como CTO; y Taylor, una plataforma de movilidad segura para mujeres que cofundé y dirijo como CTO y desarrollador. También desarrollo Bodega Abierta, un sistema de almacén de código abierto para bancos de alimentos en México.<br><br>En backend construyo APIs en C# / ASP.NET Core con EF Core y SQL Server —el núcleo multi-cliente de Bodega Abierta y la API de reglas de CIT-Sync—, con pruebas automatizadas y CI. Trabajo de forma AI-native, dirigiendo herramientas agénticas como Claude Code para entregar rápido sin sacrificar calidad. Estoy disponible para roles híbridos (CDMX) o remotos. Este es el ecosistema con el que trabajo:",
@@ -41,7 +41,7 @@ const translations = {
     skills: { en: { name: "Inglés", lvl: "Nativo" }, es: { name: "Español", lvl: "Nativo" }, it: { name: "Italiano", lvl: "B2" }, ca: { name: "Catalán", lvl: "B2" } },
   },
   it: {
-    role: "PRODUCT ENGINEER", aboutBtn: "Su di Me", aboutTitle: "Su di Me", techTitle: "Tecnologie", langTitle: "Lingue e Comunicazione",
+    role: "PRODUCT ENGINEER", resBtn: "Risorse", resKicker: "Risorse", resTitle: "Claude Skills", resIntro: "Skill per Claude che ho costruito a partire dai miei progetti reali in produzione e che condivido gratuitamente con altri sviluppatori.", resNote: "Le skill sono scritte in spagnolo; Claude le capisce e costruisce il risultato nella lingua che preferisci.", resWhat: "Cosa fa", resExample: "Esempio di richiesta", resInstall: "Installazione (macOS / Linux)", resInstallHint: "Poi apri una nuova sessione di Claude Code per caricare la skill.", resCopy: "Copia", resCopied: "Copiato", resCopyFail: "Seleziona e copia", resLicense: "Licenza MIT", resGithub: "Vedi su GitHub", resRepo: "Repository completo su GitHub", resNewTab: "si apre in una nuova scheda", aboutBtn: "Su di Me", aboutTitle: "Su di Me", techTitle: "Tecnologie", langTitle: "Lingue e Comunicazione",
     techCat1: "Frontend e Core", techCat2: "IA / LLM e Voce", techCat3: "Integrazioni e API", techCat4: "Cloud e Backend", techCat5: "3D e Prestazioni", techCat6: "Strumenti e Flusso di lavoro", techCat7: "Backend .NET", techCat8: "Test e DevOps", aboutHeadline: "Costruisco prodotti dall'inizio alla fine: dalla prima conversazione alla produzione.", aboutMeta: ["Città del Messico","Ibrido CDMX / Remoto","EN · ES madrelingua"], aboutStats: ["Anni di esperienza","Utenti sulle piattaforme che guido","Progetti in questo portfolio","Lingue"], aboutNow: "Cosa costruisco oggi", aboutHow: "Come lavoro", expTitle: "Esperienza", eduTitle: "Formazione e Certificazioni",
     contextText: "LAVORI IN EVIDENZA<br>Full-Stack · IA e Voce<br>3D in Tempo Reale · Prodotti Interattivi",
     aboutText: "Sono un Product & Forward Deployed Engineer britannico-messicano con oltre 6 anni di esperienza in ingegneria di prodotto, sistemi e infrastruttura, e ho portato diversi prodotti da zero alla produzione. Mi occupo dei problemi dall'inizio alla fine: definisco l'ambito con persone non tecniche, progetto l'architettura, sviluppo in React, TypeScript, Node.js e Python, integro API di terze parti e rilascio. La mia formazione in fisica e musica definisce il mio modo di lavorare: affronto dati e sistemi con rigore scientifico, e le interfacce con creatività e fluidità.<br><br>Guido l'ingegneria di una suite di piattaforme usata da oltre 500 persone — dai giochi multiplayer in tempo reale agli ambienti di apprendimento 3D nel browser — e costruisco prodotti indipendenti: Tezontle 3D, una piattaforma 3D in tempo reale per vendere immobili in prevendita che ho fondato e dirigo come CTO; e Taylor, una piattaforma di mobilità sicura per le donne che ho cofondato e dirigo come CTO e sviluppatore. Sto inoltre sviluppando Bodega Abierta, un sistema di magazzino open source per i banchi alimentari messicani.<br><br>Lato backend costruisco API in C# / ASP.NET Core con EF Core e SQL Server — il nucleo multi-cliente di Bodega Abierta e la API di regole di CIT-Sync — con test automatici e CI. Lavoro in modo AI-native, dirigendo strumenti agentici come Claude Code per consegnare in fretta senza sacrificare la qualità. Sono disponibile per ruoli ibridi (CDMX) o da remoto. Questo è l'ecosistema con cui lavoro:",
@@ -49,7 +49,7 @@ const translations = {
     skills: { en: { name: "Inglese", lvl: "Madrelingua" }, es: { name: "Spagnolo", lvl: "Madrelingua" }, it: { name: "Italiano", lvl: "B2" }, ca: { name: "Catalano", lvl: "B2" } },
   },
   ca: {
-    role: "PRODUCT ENGINEER", aboutBtn: "Sobre Mi", aboutTitle: "Sobre Mi", techTitle: "Tecnologies", langTitle: "Idiomes i Comunicació",
+    role: "PRODUCT ENGINEER", resBtn: "Recursos", resKicker: "Recursos", resTitle: "Claude Skills", resIntro: "Skills de Claude que he construït a partir dels meus projectes reals en producció i que comparteixo de franc amb altres desenvolupadors.", resNote: "Les skills estan escrites en castellà; Claude les entén i construeix el resultat en l'idioma que li demanis.", resWhat: "Què fa", resExample: "Exemple de petició", resInstall: "Instal·lació (macOS / Linux)", resInstallHint: "Després obre una sessió nova de Claude Code perquè la skill es carregui.", resCopy: "Copia", resCopied: "Copiat", resCopyFail: "Selecciona i copia", resLicense: "Llicència MIT", resGithub: "Veure a GitHub", resRepo: "Repositori complet a GitHub", resNewTab: "s'obre en una pestanya nova", aboutBtn: "Sobre Mi", aboutTitle: "Sobre Mi", techTitle: "Tecnologies", langTitle: "Idiomes i Comunicació",
     techCat1: "Frontend i Core", techCat2: "IA / LLM i Veu", techCat3: "Integracions i APIs", techCat4: "Núvol i Backend", techCat5: "3D i Rendiment", techCat6: "Eines i Flux de treball", techCat7: "Backend .NET", techCat8: "Proves i DevOps", aboutHeadline: "Construeixo productes de punta a punta: de la primera conversa a producció.", aboutMeta: ["Ciutat de Mèxic","Híbrid CDMX / Remot","EN · ES natiu"], aboutStats: ["Anys d'experiència","Usuaris a plataformes que dirigeixo","Projectes en aquest portafoli","Idiomes"], aboutNow: "El que construeixo avui", aboutHow: "Com treballo", expTitle: "Experiència", eduTitle: "Formació i Certificacions",
     contextText: "TREBALL DESTACAT<br>Full-Stack · IA i Veu<br>3D en Temps Real · Productes Interactius",
     aboutText: "Sóc un Product & Forward Deployed Engineer britànic-mexicà amb més de 6 anys en enginyeria de producte, sistemes i infraestructura, i he portat diversos productes de zero a producció. M'encarrego dels problemes de punta a punta: defineixo l'abast amb persones no tècniques, dissenyo l'arquitectura, desenvolupo en React, TypeScript, Node.js i Python, integro APIs de tercers i ho poso en producció. La meva formació en física i música marca la meva manera de treballar: abordo les dades i els sistemes amb rigor científic, i les interfícies amb creativitat i fluïdesa.<br><br>Dirigeixo l'enginyeria d'una suite de plataformes amb més de 500 usuaris —des de jocs multijugador en temps real fins a entorns d'aprenentatge 3D al navegador— i construeixo productes independents: Tezontle 3D, una plataforma 3D en temps real per vendre immobles en preventa que vaig fundar i dirigeixo com a CTO; i Taylor, una plataforma de mobilitat segura per a dones que vaig cofundar i dirigeixo com a CTO i desenvolupador. També desenvolupo Bodega Abierta, un sistema de magatzem de codi obert per a bancs d'aliments a Mèxic.<br><br>Al backend construeixo APIs en C# / ASP.NET Core amb EF Core i SQL Server —el nucli multiclient de Bodega Abierta i l'API de regles de CIT-Sync—, amb proves automatitzades i CI. Treballo de manera AI-native, dirigint eines agèntiques com Claude Code per lliurar ràpid sense sacrificar la qualitat. Estic disponible per a rols híbrids (CDMX) o en remot. Aquest és l'ecosistema amb què treballo:",
@@ -184,62 +184,95 @@ const experienceData = [
 ];
 const educationData = {
   "en": [
-    [
-      "Completed",
-      "B.Eng. Computer Systems, Universidad Europea de Madrid · B.Sc. Music & Innovation, Universidad Panamericana"
-    ],
-    [
-      "Coursework",
-      "B.Sc. Physics, Universidad Autónoma Metropolitana (through final year) · M.Sc. Astrophysics"
-    ],
-    [
-      "Certifications",
-      "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"
-    ]
+    ["Completed", "B.Eng. Computer Systems"],
+    ["Completed", "B.Sc. Music & Innovation, Universidad Panamericana"],
+    ["Coursework", "B.Sc. Physics, Universidad Autónoma Metropolitana (through final year)"],
+    ["Certifications", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ],
   "es": [
-    [
-      "Concluidos",
-      "Ingeniería en Sistemas Computacionales, Universidad Europea de Madrid · Licenciatura en Música e Innovación, Universidad Panamericana"
-    ],
-    [
-      "Estudios",
-      "Licenciatura en Física, Universidad Autónoma Metropolitana (hasta último año) · Maestría en Astrofísica"
-    ],
-    [
-      "Certificaciones",
-      "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"
-    ]
+    ["Concluida", "Ingeniería en Sistemas Computacionales"],
+    ["Concluida", "Licenciatura en Música e Innovación, Universidad Panamericana"],
+    ["Estudios", "Licenciatura en Física, Universidad Autónoma Metropolitana (hasta último año)"],
+    ["Certificaciones", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ],
   "it": [
-    [
-      "Completati",
-      "Ingegneria dei Sistemi Informatici, Universidad Europea de Madrid · Laurea in Musica e Innovazione, Universidad Panamericana"
-    ],
-    [
-      "Studi",
-      "Laurea in Fisica, Universidad Autónoma Metropolitana (fino all'ultimo anno) · Master in Astrofisica"
-    ],
-    [
-      "Certificazioni",
-      "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"
-    ]
+    ["Completata", "Ingegneria dei Sistemi Informatici"],
+    ["Completata", "Laurea in Musica e Innovazione, Universidad Panamericana"],
+    ["Studi", "Laurea in Fisica, Universidad Autónoma Metropolitana (fino all'ultimo anno)"],
+    ["Certificazioni", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ],
   "ca": [
-    [
-      "Completats",
-      "Enginyeria de Sistemes Computacionals, Universidad Europea de Madrid · Grau en Música i Innovació, Universidad Panamericana"
-    ],
-    [
-      "Estudis",
-      "Grau en Física, Universidad Autónoma Metropolitana (fins a l'últim curs) · Màster en Astrofísica"
-    ],
-    [
-      "Certificacions",
-      "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"
-    ]
+    ["Completat", "Enginyeria de Sistemes Computacionals"],
+    ["Completat", "Grau en Música i Innovació, Universidad Panamericana"],
+    ["Estudis", "Grau en Física, Universidad Autónoma Metropolitana (fins a l'últim curs)"],
+    ["Certificacions", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ]
 };
+
+
+// ===== Sección "Resources": Claude skills de github.com/MarcusPicazo/claude-skills =====
+// Las tarjetas del modal #resources-modal se generan SOLO desde este arreglo (no hay que tocar index.html ni styles.css).
+// Para agregar una skill nueva:
+//   1. Copia uno de los objetos de abajo y cámbiale los datos:
+//      - id:      nombre exacto de la carpeta de la skill en el repo (también se usa en el comando de instalación).
+//      - url:     carpeta de la skill en GitHub (RESOURCES_REPO + "/tree/main/" + id).
+//      - gif:     ruta del GIF de demostración, p. ej. "assets/claude-skills/<id>.gif" (ideal 800×450, proporción 16:9;
+//                 otras proporciones se recortan para llenar el marco). Usa null mientras no tengas el GIF: la tarjeta
+//                 muestra un marco con el comando de la skill en su lugar y no se pide ningún archivo.
+//      - desc:    qué hace, en una línea.            } los tres con los 4 idiomas:
+//      - example: un ejemplo de pedido, en una línea.} en, es, it, ca
+//      - alt:     descripción del GIF para lectores de pantalla.
+//   2. Si tiene GIF, cópialo a esa ruta dentro de assets/ (se descarga solo al abrir el modal).
+//   3. Corre `npm run generate:seo` para actualizar el JSON-LD de index.html (scripts/generate-jsonld.js lee este arreglo).
+const RESOURCES_REPO = "https://github.com/MarcusPicazo/claude-skills";
+const resourcesData = [
+  {
+    id: "landing-cinematica",
+    url: "https://github.com/MarcusPicazo/claude-skills/tree/main/landing-cinematica",
+    gif: "assets/claude-skills/landing-cinematica.gif",
+    desc: {
+      en: "Scroll-driven animated landing pages in two styles: product / startup and cinematic walkthrough.",
+      es: "Landings animadas por scroll en dos estilos: producto / startup y recorrido cinematográfico.",
+      it: "Landing page animate dallo scroll in due stili: prodotto / startup e percorso cinematografico.",
+      ca: "Landings animades amb l'scroll en dos estils: producte / startup i recorregut cinematogràfic."
+    },
+    example: {
+      en: "“I want a cinematic one-page site for a boutique hotel that feels like walking in.”",
+      es: "“Quiero una página cinematográfica para un hotel boutique que se sienta como entrar caminando.”",
+      it: "“Voglio un sito cinematografico di una pagina per un hotel boutique che faccia sentire come entrarci.”",
+      ca: "“Vull una pàgina cinematogràfica per a un hotel boutique que faci sentir que hi entres caminant.”"
+    },
+    alt: {
+      en: "Demo: scrolling through a cinematic landing page for a fictional seaside boutique hotel; the background frames crossfade and zoom while text stops pass by, ending on a booking form.",
+      es: "Demo: recorrido con scroll por la landing cinematográfica de un hotel boutique ficticio frente al mar; los fotogramas del fondo se funden y se acercan mientras pasan las paradas de texto, y termina en un formulario de reserva.",
+      it: "Demo: scorrimento di una landing page cinematografica per un hotel boutique fittizio sul mare; i fotogrammi di sfondo sfumano e si avvicinano mentre scorrono i testi, fino a un modulo di prenotazione.",
+      ca: "Demo: recorregut amb scroll per la landing cinematogràfica d'un hotel boutique fictici davant del mar; els fotogrames del fons es fonen i s'apropen mentre passen les parades de text, i acaba en un formulari de reserva."
+    }
+  },
+  {
+    id: "experiencia-3d-educativa",
+    url: "https://github.com/MarcusPicazo/claude-skills/tree/main/experiencia-3d-educativa",
+    gif: "assets/claude-skills/experiencia-3d-educativa.gif",
+    desc: {
+      en: "Turns a class topic into an interactive 3D web experience with a quiz.",
+      es: "Convierte un tema de clase en una experiencia web 3D interactiva con quiz.",
+      it: "Trasforma un argomento di lezione in un'esperienza web 3D interattiva con quiz.",
+      ca: "Converteix un tema de classe en una experiència web 3D interactiva amb qüestionari."
+    },
+    example: {
+      en: "“Make a 3D activity about the phases of the Moon for 5th graders, with a quiz.”",
+      es: "“Haz una actividad 3D sobre las fases de la Luna para 5.º de primaria, con quiz.”",
+      it: "“Crea un'attività 3D sulle fasi della Luna per la quinta elementare, con quiz.”",
+      ca: "“Fes una activitat 3D sobre les fases de la Lluna per a 5è de primària, amb qüestionari.”"
+    },
+    alt: {
+      en: "Demo: a 3D explorer of the inner solar system; the model is dragged to rotate it, Earth is tapped to open its info panel, and a quiz question is answered by tapping Mercury.",
+      es: "Demo: explorador 3D del sistema solar interior; se arrastra el modelo para girarlo, se toca la Tierra para abrir su panel de datos y se responde una pregunta del quiz tocando Mercurio.",
+      it: "Demo: esploratore 3D del sistema solare interno; si trascina il modello per ruotarlo, si tocca la Terra per aprire il suo pannello e si risponde a una domanda del quiz toccando Mercurio.",
+      ca: "Demo: explorador 3D del sistema solar interior; s'arrossega el model per girar-lo, es toca la Terra per obrir el seu panell de dades i es respon una pregunta del qüestionari tocant Mercuri."
+    }
+  }
+];
 
 const projectsData = [
   {
@@ -514,10 +547,55 @@ function renderAboutLists() {
   if (eduList) eduList.innerHTML = educationData[currentLang].map(([label, text]) => `<div class="edu-item"><span class="edu-label">${label}</span><span class="edu-text">${text}</span></div>`).join("");
 }
 
+// Tarjetas del modal Resources: la estructura se arma una sola vez (así la animación lang-wipe-target funciona al cambiar
+// de idioma) y updateResourcesText() solo cambia los textos.
+const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const GITHUB_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>';
+function buildResourcesCards() {
+  const grid = document.getElementById("res-grid");
+  if (!grid) return;
+  grid.innerHTML = resourcesData.map((r, i) => {
+    const install = `git clone ${RESOURCES_REPO}.git\nmkdir -p ~/.claude/skills && cp -r claude-skills/${r.id} ~/.claude/skills/`;
+    return `<article class="res-card" aria-labelledby="res-name-${i}">
+      <div class="res-media">${r.gif
+        ? `<img data-src="${r.gif}" alt="" data-res-alt="${i}" loading="lazy" decoding="async" width="800" height="450">`
+        : `<div class="res-media-placeholder" aria-hidden="true"><span class="res-prompt">&gt;</span><code>/${escapeHtml(r.id)}</code><span class="res-caret"></span></div>`}</div>
+      <div class="res-body">
+        <h3 class="res-name" id="res-name-${i}"><code>${escapeHtml(r.id)}</code></h3>
+        <div class="res-field"><span class="res-label lang-wipe-target" data-res-t="resWhat"></span><p class="res-text lang-wipe-target" data-res-field="desc" data-res-i="${i}"></p></div>
+        <div class="res-field"><span class="res-label lang-wipe-target" data-res-t="resExample"></span><p class="res-text res-example lang-wipe-target" data-res-field="example" data-res-i="${i}"></p></div>
+        <div class="res-field">
+          <span class="res-label lang-wipe-target" data-res-t="resInstall"></span>
+          <div class="res-code"><pre><code id="res-code-${i}">${escapeHtml(install)}</code></pre><button type="button" class="res-copy" data-copy-target="res-code-${i}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="res-copy-label" data-res-t="resCopy"></span></button></div>
+          <p class="res-hint lang-wipe-target" data-res-t="resInstallHint"></p>
+        </div>
+        <div class="res-footer">
+          <span class="res-license lang-wipe-target" data-res-t="resLicense"></span>
+          <a class="res-github" href="${r.url}" target="_blank" rel="noopener noreferrer">${GITHUB_ICON}<span class="lang-wipe-target" data-res-t="resGithub"></span><span class="sr-only" data-res-t="resNewTab"></span></a>
+        </div>
+      </div>
+    </article>`;
+  }).join("") + '<p class="sr-only" id="res-live" aria-live="polite"></p>';
+}
+
+function updateResourcesText() {
+  const t = translations[currentLang];
+  const modal = document.getElementById("resources-modal");
+  if (!modal) return;
+  const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setEl("res-kicker", t.resKicker); setEl("res-title", t.resTitle); setEl("res-intro", t.resIntro); setEl("res-note", t.resNote); setEl("res-repo-text", t.resRepo);
+  modal.querySelectorAll("[data-res-t]").forEach((el) => { el.textContent = el.classList.contains("sr-only") ? ` (${t[el.dataset.resT]})` : t[el.dataset.resT]; });
+  modal.querySelectorAll("[data-res-field]").forEach((el) => { el.textContent = resourcesData[+el.dataset.resI][el.dataset.resField][currentLang]; });
+  modal.querySelectorAll("[data-res-alt]").forEach((img) => { img.alt = resourcesData[+img.dataset.resAlt].alt[currentLang]; });
+  modal.querySelectorAll(".res-copy").forEach((btn) => btn.classList.remove("copied"));
+  const repoLink = document.getElementById("res-repo-link"); if (repoLink) repoLink.setAttribute("aria-label", `${t.resRepo} (${t.resNewTab})`);
+}
+buildResourcesCards();
+
 function updateUI_Language() {
   const t = translations[currentLang];
   const setEl = (id, val) => { const el = document.getElementById(id); if(el) el.innerHTML = val; };
-  setEl("pl-role", t.role); setEl("open-about-btn", t.aboutBtn); setEl("about-title", t.aboutTitle);
+  setEl("pl-role", t.role); setEl("open-about-btn", t.aboutBtn); setEl("about-title", t.aboutTitle); setEl("open-resources-btn", t.resBtn); updateResourcesText();
   setEl("tech-cat-1", t.techCat1); setEl("tech-cat-2", t.techCat2); setEl("tech-cat-3", t.techCat3);
   setEl("tech-cat-4", t.techCat4); setEl("tech-cat-5", t.techCat5); setEl("tech-cat-6", t.techCat6); setEl("tech-cat-7", t.techCat7); setEl("tech-cat-8", t.techCat8);
   setEl("about-title-exp", t.expTitle); setEl("about-title-edu", t.eduTitle); renderAboutLists();
@@ -597,6 +675,8 @@ document.addEventListener("mouseover", (e) => {
 });
 const pCanvas = document.getElementById("project-particles"); const pCtx = pCanvas ? pCanvas.getContext("2d") : null;
 const aCanvas = document.getElementById("about-particles"); const aCtx = aCanvas ? aCanvas.getContext("2d") : null;
+const rCanvas = document.getElementById("resources-particles"); const rCtx = rCanvas ? rCanvas.getContext("2d") : null;
+let rWidth, rHeight, resParticles = [], resourcesParticlesActive = false;
 let pWidth, pHeight, projParticles = [], aWidth, aHeight, aboutParticles = [];
 // Cada lienzo de partículas solo se dibuja mientras su vista está visible (detalle de proyecto / modal About), no a 60 fps todo el tiempo.
 let projParticlesActive = false, aboutParticlesActive = false;
@@ -604,10 +684,12 @@ let projParticlesActive = false, aboutParticlesActive = false;
 function initParticlesSystems() {
   if(pCanvas) { pWidth = pCanvas.width = window.innerWidth; pHeight = pCanvas.height = window.innerHeight; projParticles = []; for (let i = 0; i < 90; i++) projParticles.push({ x: Math.random() * pWidth, y: Math.random() * pHeight, r: Math.random() * 1.5 + 0.5, vx: (Math.random() - 0.5) * 0.3, vy: -0.2 - Math.random() * 0.4, baseAlpha: Math.random() * 0.4 + 0.2 }); }
   if(aCanvas) { aWidth = aCanvas.width = window.innerWidth; aHeight = aCanvas.height = window.innerHeight; aboutParticles = []; for (let i = 0; i < 80; i++) aboutParticles.push({ x: Math.random() * aWidth, y: Math.random() * aHeight, r: Math.random() * 1.5 + 0.5, vx: (Math.random() - 0.5) * 0.3, vy: -0.1 - Math.random() * 0.3, baseAlpha: Math.random() * 0.4 + 0.1 }); }
+  if(rCanvas) { rWidth = rCanvas.width = window.innerWidth; rHeight = rCanvas.height = window.innerHeight; resParticles = []; for (let i = 0; i < 80; i++) resParticles.push({ x: Math.random() * rWidth, y: Math.random() * rHeight, r: Math.random() * 1.5 + 0.5, vx: (Math.random() - 0.5) * 0.3, vy: -0.1 - Math.random() * 0.3, baseAlpha: Math.random() * 0.4 + 0.1 }); }
 }
 function drawParticles() {
   if(pCtx && projParticlesActive) { pCtx.clearRect(0, 0, pWidth, pHeight); projParticles.forEach((p) => { p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = pWidth; if (p.x > pWidth) p.x = 0; if (p.y < 0) p.y = pHeight; if (p.y > pHeight) p.y = 0; pCtx.beginPath(); pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); pCtx.fillStyle = `rgba(255, 255, 255, ${p.baseAlpha * Math.pow(1 - p.y / pHeight, 1.5)})`; pCtx.fill(); }); }
   if(aCtx && aboutParticlesActive) { aCtx.clearRect(0, 0, aWidth, aHeight); aboutParticles.forEach((p) => { p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = aWidth; if (p.x > aWidth) p.x = 0; if (p.y < 0) p.y = aHeight; if (p.y > aHeight) p.y = 0; aCtx.beginPath(); aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); aCtx.fillStyle = `rgba(255, 255, 255, ${p.baseAlpha})`; aCtx.fill(); }); }
+  if(rCtx && resourcesParticlesActive) { rCtx.clearRect(0, 0, rWidth, rHeight); resParticles.forEach((p) => { p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = rWidth; if (p.x > rWidth) p.x = 0; if (p.y < 0) p.y = rHeight; if (p.y > rHeight) p.y = 0; rCtx.beginPath(); rCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); rCtx.fillStyle = `rgba(255, 255, 255, ${p.baseAlpha})`; rCtx.fill(); }); }
   requestAnimationFrame(drawParticles);
 }
 initParticlesSystems(); drawParticles(); window.addEventListener("resize", initParticlesSystems);
@@ -1079,7 +1161,6 @@ document.addEventListener("DOMContentLoaded", () => {
 const btnAbout = document.getElementById("open-about-btn"), modalAbout = document.getElementById("about-modal");
 let aboutScrollTriggers = [];
 
-let aboutBusy = false;
 const aboutChrome = [contextText, footerLinks, giantLayer];
 
 // Al abrir el About toda la galería gira como una carta: las tarjetas se voltean una tras otra (de adentro hacia afuera) y, al
@@ -1105,37 +1186,112 @@ function setupAboutReveals() {
   });
 }
 
-if(btnAbout && modalAbout) {
-  const aboutWrapper = modalAbout.querySelector(".about-wrapper");
-  btnAbout.addEventListener("click", (e) => {
-    e.preventDefault(); if (aboutBusy) return; aboutBusy = true;
-    lenis.stop(); if (!isTouchLayout()) resetGalleryHover();
-    gsap.set(items, { transformPerspective: 1000 });
-    const tl = gsap.timeline({ onComplete: () => { aboutBusy = false; setupAboutReveals(); } });
-    tl.to(items, { rotationY: -90, duration: 0.45, ease: "power2.in", stagger: { amount: 0.3, from: "center" } }, 0)
-      .to(aboutChrome, { opacity: 0, duration: 0.35 }, 0)
-      .add(() => {
-        modalAbout.style.display = "block"; modalAbout.scrollTop = 0; aboutParticlesActive = true;
-        gsap.set(modalAbout, { opacity: 1 });
-        gsap.set(aboutWrapper, { transformPerspective: 1600, transformOrigin: "50% 40vh", rotationY: 90, opacity: 1 });
-      }, 0.7)
-      .to(aboutWrapper, { rotationY: 0, duration: 0.75, ease: "power3.out" }, 0.7);
-  });
+// Apertura / cierre compartidos por los modales del header (About y Resources): misma animación de carta,
+// mismo cierre, Escape, foco que entra al modal y regresa al enlace que lo abrió, y Tab atrapado dentro.
+let modalBusy = false, activeModal = null, modalReturnFocus = null;
+
+function openFlipModal(modal, trigger, { onShow, onDone } = {}) {
+  if (!modal || modalBusy || activeModal || currentOpenProjectIndex !== null) return;
+  modalBusy = true; activeModal = modal; modalReturnFocus = trigger || null;
+  const wrapper = modal.querySelector(".about-wrapper");
+  lenis.stop(); if (!isTouchLayout()) resetGalleryHover();
+  gsap.set(items, { transformPerspective: 1000 });
+  const tl = gsap.timeline({ onComplete: () => { modalBusy = false; if (onDone) onDone(); } });
+  tl.to(items, { rotationY: -90, duration: 0.45, ease: "power2.in", stagger: { amount: 0.3, from: "center" } }, 0)
+    .to(aboutChrome, { opacity: 0, duration: 0.35 }, 0)
+    .add(() => {
+      modal.style.display = "block"; modal.scrollTop = 0; modal.setAttribute("aria-hidden", "false");
+      if (onShow) onShow();
+      gsap.set(modal, { opacity: 1 });
+      gsap.set(wrapper, { transformPerspective: 1600, transformOrigin: "50% 40vh", rotationY: 90, opacity: 1 });
+      const focusTarget = modal.querySelector("[data-modal-focus]") || modal;
+      focusTarget.focus({ preventScroll: true });
+    }, 0.7)
+    .to(wrapper, { rotationY: 0, duration: 0.75, ease: "power3.out" }, 0.7);
 }
 
+function closeFlipModal(modal, { onHide } = {}) {
+  if (!modal || modalBusy || activeModal !== modal) return;
+  modalBusy = true;
+  const wrapper = modal.querySelector(".about-wrapper");
+  const tl = gsap.timeline({ onComplete: () => { modalBusy = false; activeModal = null; lenis.start(); gsap.set(items, { clearProps: "rotationY,transformPerspective" }); gsap.set(wrapper, { clearProps: "all" }); } });
+  tl.to(wrapper, { rotationY: 90, duration: 0.5, ease: "power2.in" }, 0)
+    .add(() => {
+      modal.style.display = "none"; modal.setAttribute("aria-hidden", "true"); gsap.set(modal, { opacity: 0 });
+      if (onHide) onHide();
+      gsap.set(items, { transformPerspective: 1000, rotationY: -90 });
+      if (modalReturnFocus) modalReturnFocus.focus({ preventScroll: true });
+      modalReturnFocus = null;
+    }, 0.5)
+    .to(items, { rotationY: 0, duration: 0.55, ease: "power3.out", stagger: { amount: 0.3, from: "edges" } }, 0.5)
+    .to(aboutChrome, { opacity: 1, duration: 0.5 }, 0.7);
+}
+
+const openAbout = () => openFlipModal(modalAbout, btnAbout, { onShow: () => { aboutParticlesActive = true; }, onDone: setupAboutReveals });
+const closeAbout = () => {
+  if (modalBusy || activeModal !== modalAbout) return;
+  aboutScrollTriggers.forEach((st) => st.kill()); aboutScrollTriggers = [];
+  closeFlipModal(modalAbout, { onHide: () => { aboutParticlesActive = false; } });
+};
+if (btnAbout && modalAbout) btnAbout.addEventListener("click", (e) => { e.preventDefault(); openAbout(); });
 const cab = document.getElementById("close-about-btn");
-if(cab && modalAbout) {
-  cab.addEventListener("click", () => {
-    if (aboutBusy) return; aboutBusy = true;
-    aboutScrollTriggers.forEach((st) => st.kill()); aboutScrollTriggers = [];
-    const aboutWrapper = modalAbout.querySelector(".about-wrapper");
-    const tl = gsap.timeline({ onComplete: () => { aboutBusy = false; lenis.start(); gsap.set(items, { clearProps: "rotationY,transformPerspective" }); gsap.set(aboutWrapper, { clearProps: "all" }); } });
-    tl.to(aboutWrapper, { rotationY: 90, duration: 0.5, ease: "power2.in" }, 0)
-      .add(() => {
-        modalAbout.style.display = "none"; aboutParticlesActive = false; gsap.set(modalAbout, { opacity: 0 });
-        gsap.set(items, { transformPerspective: 1000, rotationY: -90 });
-      }, 0.5)
-      .to(items, { rotationY: 0, duration: 0.55, ease: "power3.out", stagger: { amount: 0.3, from: "edges" } }, 0.5)
-      .to(aboutChrome, { opacity: 1, duration: 0.5 }, 0.7);
+if (cab && modalAbout) cab.addEventListener("click", closeAbout);
+
+// ===== Resources (Claude skills) =====
+const btnResources = document.getElementById("open-resources-btn"), modalResources = document.getElementById("resources-modal");
+const openResources = () => openFlipModal(modalResources, btnResources, {
+  onShow: () => {
+    resourcesParticlesActive = true;
+    // Los GIF (varios MB) solo se descargan la primera vez que se abre el modal.
+    modalResources.querySelectorAll("img[data-src]").forEach((img) => { img.src = img.dataset.src; img.removeAttribute("data-src"); });
+    gsap.fromTo(modalResources.querySelectorAll(".res-card"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, delay: 0.45, ease: "power3.out" });
+  },
+});
+const closeResources = () => closeFlipModal(modalResources, { onHide: () => { resourcesParticlesActive = false; } });
+if (btnResources && modalResources) btnResources.addEventListener("click", (e) => { e.preventDefault(); openResources(); });
+const crb = document.getElementById("close-resources-btn");
+if (crb && modalResources) crb.addEventListener("click", closeResources);
+
+document.addEventListener("keydown", (e) => {
+  if (!activeModal) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    if (activeModal === modalAbout) closeAbout(); else if (activeModal === modalResources) closeResources();
+    return;
+  }
+  if (e.key !== "Tab") return;
+  const focusables = [...activeModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+  if (!focusables.length) { e.preventDefault(); return; }
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  const inside = activeModal.contains(document.activeElement);
+  if (e.shiftKey && (document.activeElement === first || !inside || document.activeElement === activeModal)) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
+});
+
+async function copyToClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+    (activeModal || document.body).appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+    ta.remove(); return ok;
+  }
+}
+
+if (modalResources) {
+  modalResources.addEventListener("click", async (e) => {
+    const btn = e.target.closest(".res-copy");
+    if (!btn) return;
+    const code = document.getElementById(btn.dataset.copyTarget);
+    if (!code) return;
+    const t = translations[currentLang];
+    const ok = await copyToClipboard(code.textContent);
+    const label = btn.querySelector(".res-copy-label"), live = document.getElementById("res-live");
+    btn.classList.toggle("copied", ok);
+    if (label) label.textContent = ok ? t.resCopied : t.resCopyFail;
+    if (live) live.textContent = ok ? t.resCopied : t.resCopyFail;
+    btn.focus({ preventScroll: true });
+    clearTimeout(btn._resetTimer);
+    btn._resetTimer = setTimeout(() => { btn.classList.remove("copied"); if (label) label.textContent = translations[currentLang].resCopy; }, 2000);
   });
 }
