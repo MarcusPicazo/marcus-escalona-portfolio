@@ -11,3 +11,8 @@
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/research/*.bib"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
