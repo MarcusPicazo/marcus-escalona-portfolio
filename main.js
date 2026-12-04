@@ -26,6 +26,7 @@ const allLangsConfig = [
 const translations = {
   en: {
     role: "PRODUCT ENGINEER", resBtn: "Resources", resKicker: "Resources", resTitle: "Claude Skills", resIntro: "Claude skills I built from my real projects in production, shared for free with other developers.", resNote: "The skills are written in Spanish; Claude understands them and builds the result in any language you ask for.", resWhat: "What it does", resExample: "Example request", resInstall: "Install (macOS / Linux)", resInstallHint: "Then start a new Claude Code session so the skill is loaded.", resCopy: "Copy", resCopied: "Copied", resCopyFail: "Select and copy", resLicense: "MIT License", resGithub: "View on GitHub", resRepo: "Full repository on GitHub", resNewTab: "opens in a new tab", aboutBtn: "About Me", aboutTitle: "About Me", techTitle: "Tech Stack", langTitle: "Languages & Communication",
+    rscBtn: "Research", rscKicker: "Research", rscTitle: "Physics reviews", rscIntro: "Review articles I write to study physics in depth: they synthesize existing literature with original figures. They are not original research.", rscTypes: { "Review article": "Review article", "Synthesis review": "Synthesis review" }, rscVersion: "Version", rscPages: "Pages", rscFigures: "Figures", rscRefs: "References", rscCite: "Cite", rscCoverAlt: "Cover of the review “{title}”", rscAiNote: "Prepared with AI assistance (Claude, Anthropic); reviewed and edited by the author.", rscBib: "BibTeX citations", aboutResearch: 'I also write physics review articles: <a href="#" class="about-research-link" data-open-research>read them in Research</a>.',
     techCat1: "Frontend & Core", techCat2: "AI / LLM & Voice", techCat3: "Integrations & APIs", techCat4: "Cloud & Backend", techCat5: "3D & Performance", techCat6: "Tools & Workflow", techCat7: ".NET Backend", techCat8: "Testing & DevOps", aboutHeadline: "Building products end to end — from the first conversation to production.", aboutMeta: ["Mexico City","Hybrid CDMX / Remote","EN · ES native"], aboutStats: ["Years of experience","Users on platforms I lead","Projects in this portfolio","Languages"], aboutNow: "What I build now", aboutHow: "How I work", expTitle: "Experience", eduTitle: "Education & Certifications",
     contextText: "SELECTED WORK<br>Full-Stack · AI & Voice<br>Real-time 3D · Interactive Products",
     aboutText: "I am a British-Mexican Product & Forward Deployed Engineer with 6+ years across product, systems and infrastructure engineering, and I have taken several products from zero to production. I own problems end to end: scoping with non-technical stakeholders, designing the architecture, building in React, TypeScript, Node.js and Python, integrating third-party APIs and shipping. My background in physics and music shapes how I work: I approach data and systems with scientific rigor, and interfaces with creativity and fluidity.<br><br>I lead engineering for a platform suite used by 500+ students and staff — from real-time multiplayer games to in-browser 3D learning environments — and I build independent products: Tezontle 3D, a real-time 3D sales platform for real-estate developers that I founded and run as CTO; and Taylor, a safe-mobility platform for women that I co-founded and run as CTO and developer. I am also developing Bodega Abierta, an open-source warehouse system for Mexican food banks.<br><br>On the backend side I build C# / ASP.NET Core APIs with EF Core and SQL Server — the multi-tenant core of Bodega Abierta and the CIT-Sync Rules API — covered by automated tests and CI. I work AI-native, directing agentic tools like Claude Code to ship fast without trading off quality. I am open to hybrid (CDMX) or remote roles. This is the ecosystem I work with:",
@@ -34,6 +35,7 @@ const translations = {
   },
   es: {
     role: "PRODUCT ENGINEER", resBtn: "Recursos", resKicker: "Recursos", resTitle: "Claude Skills", resIntro: "Skills de Claude que construí a partir de mis proyectos reales en producción y que comparto gratis con otros desarrolladores.", resNote: "Las skills están escritas en español; Claude las entiende y construye el resultado en el idioma que le pidas.", resWhat: "Qué hace", resExample: "Ejemplo de pedido", resInstall: "Instalación (macOS / Linux)", resInstallHint: "Después abre una sesión nueva de Claude Code para que la skill se cargue.", resCopy: "Copiar", resCopied: "Copiado", resCopyFail: "Selecciona y copia", resLicense: "Licencia MIT", resGithub: "Ver en GitHub", resRepo: "Repositorio completo en GitHub", resNewTab: "se abre en otra pestaña", aboutBtn: "Sobre Mí", aboutTitle: "Sobre Mí", techTitle: "Tecnologías", langTitle: "Idiomas y Comunicación",
+    rscBtn: "Investigación", rscKicker: "Investigación", rscTitle: "Revisiones de física", rscIntro: "Artículos de revisión que escribo para estudiar física a fondo: sintetizan la literatura existente con figuras originales. No son investigación original.", rscTypes: { "Review article": "Artículo de revisión", "Synthesis review": "Revisión de síntesis" }, rscVersion: "Versión", rscPages: "Páginas", rscFigures: "Figuras", rscRefs: "Referencias", rscCite: "Citar", rscCoverAlt: "Portada de la revisión «{title}»", rscAiNote: "Preparado con asistencia de IA (Claude, Anthropic); revisado y editado por el autor.", rscBib: "Citas en BibTeX", aboutResearch: 'También escribo artículos de revisión de física: <a href="#" class="about-research-link" data-open-research>léelos en Investigación</a>.',
     techCat1: "Frontend y Core", techCat2: "IA / LLM y Voz", techCat3: "Integraciones y APIs", techCat4: "Nube y Backend", techCat5: "3D y Rendimiento", techCat6: "Herramientas y Flujo de trabajo", techCat7: "Backend .NET", techCat8: "Pruebas y DevOps", aboutHeadline: "Construyo productos de punta a punta: de la primera conversación a producción.", aboutMeta: ["Ciudad de México","Híbrido CDMX / Remoto","EN · ES nativo"], aboutStats: ["Años de experiencia","Usuarios en plataformas que dirijo","Proyectos en este portafolio","Idiomas"], aboutNow: "Lo que construyo hoy", aboutHow: "Cómo trabajo", expTitle: "Experiencia", eduTitle: "Formación y Certificaciones",
     contextText: "TRABAJO DESTACADO<br>Full-Stack · IA y Voz<br>3D en Tiempo Real · Productos Interactivos",
     aboutText: "Soy un Product & Forward Deployed Engineer británico-mexicano con más de 6 años en ingeniería de producto, sistemas e infraestructura, y he llevado varios productos de cero a producción. Me hago cargo de los problemas de punta a punta: defino el alcance con personas no técnicas, diseño la arquitectura, desarrollo en React, TypeScript, Node.js y Python, integro APIs de terceros y lo pongo en producción. Mi formación en física y música marca mi forma de trabajar: abordo los datos y los sistemas con rigor científico, y las interfaces con creatividad y fluidez.<br><br>Dirijo la ingeniería de una suite de plataformas con más de 500 usuarios —desde juegos multijugador en tiempo real hasta entornos de aprendizaje 3D en el navegador— y construyo productos independientes: Tezontle 3D, una plataforma 3D en tiempo real para vender preventas inmobiliarias que fundé y dirijo como CTO; y Taylor, una plataforma de movilidad segura para mujeres que cofundé y dirijo como CTO y desarrollador. También desarrollo Bodega Abierta, un sistema de almacén de código abierto para bancos de alimentos en México.<br><br>En backend construyo APIs en C# / ASP.NET Core con EF Core y SQL Server —el núcleo multi-cliente de Bodega Abierta y la API de reglas de CIT-Sync—, con pruebas automatizadas y CI. Trabajo de forma AI-native, dirigiendo herramientas agénticas como Claude Code para entregar rápido sin sacrificar calidad. Estoy disponible para roles híbridos (CDMX) o remotos. Este es el ecosistema con el que trabajo:",
@@ -42,6 +44,7 @@ const translations = {
   },
   it: {
     role: "PRODUCT ENGINEER", resBtn: "Risorse", resKicker: "Risorse", resTitle: "Claude Skills", resIntro: "Skill per Claude che ho costruito a partire dai miei progetti reali in produzione e che condivido gratuitamente con altri sviluppatori.", resNote: "Le skill sono scritte in spagnolo; Claude le capisce e costruisce il risultato nella lingua che preferisci.", resWhat: "Cosa fa", resExample: "Esempio di richiesta", resInstall: "Installazione (macOS / Linux)", resInstallHint: "Poi apri una nuova sessione di Claude Code per caricare la skill.", resCopy: "Copia", resCopied: "Copiato", resCopyFail: "Seleziona e copia", resLicense: "Licenza MIT", resGithub: "Vedi su GitHub", resRepo: "Repository completo su GitHub", resNewTab: "si apre in una nuova scheda", aboutBtn: "Su di Me", aboutTitle: "Su di Me", techTitle: "Tecnologie", langTitle: "Lingue e Comunicazione",
+    rscBtn: "Ricerca", rscKicker: "Ricerca", rscTitle: "Rassegne di fisica", rscIntro: "Articoli di rassegna che scrivo per studiare a fondo la fisica: sintetizzano la letteratura esistente con figure originali. Non sono ricerca originale.", rscTypes: { "Review article": "Articolo di rassegna", "Synthesis review": "Rassegna di sintesi" }, rscVersion: "Versione", rscPages: "Pagine", rscFigures: "Figure", rscRefs: "Riferimenti", rscCite: "Cita", rscCoverAlt: "Copertina (in inglese) della rassegna «{title}»", rscAiNote: "Preparato con l'assistenza dell'IA (Claude, Anthropic); rivisto e curato dall'autore.", rscBib: "Citazioni BibTeX", aboutResearch: 'Scrivo anche articoli di rassegna di fisica: <a href="#" class="about-research-link" data-open-research>leggili in Ricerca</a>.',
     techCat1: "Frontend e Core", techCat2: "IA / LLM e Voce", techCat3: "Integrazioni e API", techCat4: "Cloud e Backend", techCat5: "3D e Prestazioni", techCat6: "Strumenti e Flusso di lavoro", techCat7: "Backend .NET", techCat8: "Test e DevOps", aboutHeadline: "Costruisco prodotti dall'inizio alla fine: dalla prima conversazione alla produzione.", aboutMeta: ["Città del Messico","Ibrido CDMX / Remoto","EN · ES madrelingua"], aboutStats: ["Anni di esperienza","Utenti sulle piattaforme che guido","Progetti in questo portfolio","Lingue"], aboutNow: "Cosa costruisco oggi", aboutHow: "Come lavoro", expTitle: "Esperienza", eduTitle: "Formazione e Certificazioni",
     contextText: "LAVORI IN EVIDENZA<br>Full-Stack · IA e Voce<br>3D in Tempo Reale · Prodotti Interattivi",
     aboutText: "Sono un Product & Forward Deployed Engineer britannico-messicano con oltre 6 anni di esperienza in ingegneria di prodotto, sistemi e infrastruttura, e ho portato diversi prodotti da zero alla produzione. Mi occupo dei problemi dall'inizio alla fine: definisco l'ambito con persone non tecniche, progetto l'architettura, sviluppo in React, TypeScript, Node.js e Python, integro API di terze parti e rilascio. La mia formazione in fisica e musica definisce il mio modo di lavorare: affronto dati e sistemi con rigore scientifico, e le interfacce con creatività e fluidità.<br><br>Guido l'ingegneria di una suite di piattaforme usata da oltre 500 persone — dai giochi multiplayer in tempo reale agli ambienti di apprendimento 3D nel browser — e costruisco prodotti indipendenti: Tezontle 3D, una piattaforma 3D in tempo reale per vendere immobili in prevendita che ho fondato e dirigo come CTO; e Taylor, una piattaforma di mobilità sicura per le donne che ho cofondato e dirigo come CTO e sviluppatore. Sto inoltre sviluppando Bodega Abierta, un sistema di magazzino open source per i banchi alimentari messicani.<br><br>Lato backend costruisco API in C# / ASP.NET Core con EF Core e SQL Server — il nucleo multi-cliente di Bodega Abierta e la API di regole di CIT-Sync — con test automatici e CI. Lavoro in modo AI-native, dirigendo strumenti agentici come Claude Code per consegnare in fretta senza sacrificare la qualità. Sono disponibile per ruoli ibridi (CDMX) o da remoto. Questo è l'ecosistema con cui lavoro:",
@@ -50,6 +53,7 @@ const translations = {
   },
   ca: {
     role: "PRODUCT ENGINEER", resBtn: "Recursos", resKicker: "Recursos", resTitle: "Claude Skills", resIntro: "Skills de Claude que he construït a partir dels meus projectes reals en producció i que comparteixo de franc amb altres desenvolupadors.", resNote: "Les skills estan escrites en castellà; Claude les entén i construeix el resultat en l'idioma que li demanis.", resWhat: "Què fa", resExample: "Exemple de petició", resInstall: "Instal·lació (macOS / Linux)", resInstallHint: "Després obre una sessió nova de Claude Code perquè la skill es carregui.", resCopy: "Copia", resCopied: "Copiat", resCopyFail: "Selecciona i copia", resLicense: "Llicència MIT", resGithub: "Veure a GitHub", resRepo: "Repositori complet a GitHub", resNewTab: "s'obre en una pestanya nova", aboutBtn: "Sobre Mi", aboutTitle: "Sobre Mi", techTitle: "Tecnologies", langTitle: "Idiomes i Comunicació",
+    rscBtn: "Recerca", rscKicker: "Recerca", rscTitle: "Revisions de física", rscIntro: "Articles de revisió que escric per estudiar física a fons: sintetitzen la literatura existent amb figures originals. No són recerca original.", rscTypes: { "Review article": "Article de revisió", "Synthesis review": "Revisió de síntesi" }, rscVersion: "Versió", rscPages: "Pàgines", rscFigures: "Figures", rscRefs: "Referències", rscCite: "Cita", rscCoverAlt: "Portada (en anglès) de la revisió «{title}»", rscAiNote: "Preparat amb l'assistència d'IA (Claude, Anthropic); revisat i editat per l'autor.", rscBib: "Citacions en BibTeX", aboutResearch: 'També escric articles de revisió de física: <a href="#" class="about-research-link" data-open-research>llegeix-los a Recerca</a>.',
     techCat1: "Frontend i Core", techCat2: "IA / LLM i Veu", techCat3: "Integracions i APIs", techCat4: "Núvol i Backend", techCat5: "3D i Rendiment", techCat6: "Eines i Flux de treball", techCat7: "Backend .NET", techCat8: "Proves i DevOps", aboutHeadline: "Construeixo productes de punta a punta: de la primera conversa a producció.", aboutMeta: ["Ciutat de Mèxic","Híbrid CDMX / Remot","EN · ES natiu"], aboutStats: ["Anys d'experiència","Usuaris a plataformes que dirigeixo","Projectes en aquest portafoli","Idiomes"], aboutNow: "El que construeixo avui", aboutHow: "Com treballo", expTitle: "Experiència", eduTitle: "Formació i Certificacions",
     contextText: "TREBALL DESTACAT<br>Full-Stack · IA i Veu<br>3D en Temps Real · Productes Interactius",
     aboutText: "Sóc un Product & Forward Deployed Engineer britànic-mexicà amb més de 6 anys en enginyeria de producte, sistemes i infraestructura, i he portat diversos productes de zero a producció. M'encarrego dels problemes de punta a punta: defineixo l'abast amb persones no tècniques, dissenyo l'arquitectura, desenvolupo en React, TypeScript, Node.js i Python, integro APIs de tercers i ho poso en producció. La meva formació en física i música marca la meva manera de treballar: abordo les dades i els sistemes amb rigor científic, i les interfícies amb creativitat i fluïdesa.<br><br>Dirigeixo l'enginyeria d'una suite de plataformes amb més de 500 usuaris —des de jocs multijugador en temps real fins a entorns d'aprenentatge 3D al navegador— i construeixo productes independents: Tezontle 3D, una plataforma 3D en temps real per vendre immobles en preventa que vaig fundar i dirigeixo com a CTO; i Taylor, una plataforma de mobilitat segura per a dones que vaig cofundar i dirigeixo com a CTO i desenvolupador. També desenvolupo Bodega Abierta, un sistema de magatzem de codi obert per a bancs d'aliments a Mèxic.<br><br>Al backend construeixo APIs en C# / ASP.NET Core amb EF Core i SQL Server —el nucli multiclient de Bodega Abierta i l'API de regles de CIT-Sync—, amb proves automatitzades i CI. Treballo de manera AI-native, dirigint eines agèntiques com Claude Code per lliurar ràpid sense sacrificar la qualitat. Estic disponible per a rols híbrids (CDMX) o en remot. Aquest és l'ecosistema amb què treballo:",
@@ -534,7 +538,7 @@ function renderAboutIntro() {
   const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
   setEl("about-headline", t.aboutHeadline);
   setEl("about-lead", parts[0] || "");
-  setEl("about-now-title", t.aboutNow); setEl("about-now", parts[1] || "");
+  setEl("about-now-title", t.aboutNow); setEl("about-now", parts[1] || ""); setEl("about-now-research", t.aboutResearch);
   setEl("about-how-title", t.aboutHow); setEl("about-how", how);
   setEl("about-title-tech", t.techTitle);
   setEl("about-chips", t.aboutMeta.map((c) => `<span>${c}</span>`).join(""));
@@ -595,10 +599,107 @@ function updateResourcesText() {
 }
 buildResourcesCards();
 
+// ===== Sección "Research": artículos de revisión de física =====
+// Los datos vienen SOLO de assets/research/research.json (copiado tal cual de MarcusPicazo/FISICAWEB/public/research).
+// No se edita ese archivo: si sus rutas apuntan a otra carpeta (p. ej. "public/research/..." o "/research/..."),
+// researchPath() las reescribe a assets/research/. Para actualizar un artículo, vuelve a copiar la carpeta completa
+// y corre `npm run generate:seo` (scripts/generate-jsonld.js lee el mismo JSON para el JSON-LD ScholarlyArticle).
+const RESEARCH_DIR = "assets/research/";
+let researchData = [];
+const researchPath = (p) => {
+  if (!p) return p;
+  if (/^(https?:)?\/\//.test(p) || p.startsWith(RESEARCH_DIR)) return p;
+  const m = p.match(/(?:^|\/)research\/(.+)$/);
+  return RESEARCH_DIR + (m ? m[1] : p.replace(/^\.?\//, ""));
+};
+// it y ca usan la portada en inglés; es usa la suya.
+const researchDocLang = () => (currentLang === "es" ? "es" : "en");
+function researchCitation(a) {
+  const lang = researchDocLang();
+  const year = String(a.date || a.firstPublished || "").slice(0, 4);
+  return `Escalona, M. (${year}). ${a.title[lang] || a.title.en}. ${lang === "es" ? "Versión" : "Version"} ${a.version}.`;
+}
+function researchDate(a) {
+  const [y, m] = String(a.date || "").split("-").map(Number);
+  if (!y) return "";
+  if (!m) return String(y);
+  // Mes abreviado + año armados a mano: Intl en catalán produce "des. del 2026".
+  try { return `${new Intl.DateTimeFormat(currentLang, { month: "short" }).format(new Date(y, m - 1, 1))} ${y}`; } catch (e) { return a.date; }
+}
+
+// Igual que Resources: la estructura se arma una vez y updateResearchText() solo cambia textos (para el lang-wipe).
+function buildResearchCards() {
+  const grid = document.getElementById("rsc-grid");
+  if (!grid) return;
+  grid.innerHTML = researchData.map((a, i) => {
+    const doi = a.doi ? String(a.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//i, "") : null;
+    return `<article class="res-card rsc-card" aria-labelledby="rsc-name-${i}">
+      <div class="rsc-cover"><img data-src="" alt="" data-rsc-cover="${i}" loading="lazy" decoding="async" width="720" height="1018"></div>
+      <div class="rsc-head">
+        <p class="rsc-meta"><span class="res-label lang-wipe-target" data-rsc-type="${i}"></span><span class="res-label rsc-meta-sep" aria-hidden="true">·</span><span class="res-label lang-wipe-target" data-rsc-version="${i}"></span><span class="res-label rsc-meta-sep" aria-hidden="true">·</span><span class="res-label lang-wipe-target" data-rsc-date="${i}"></span></p>
+        <h3 class="rsc-name lang-wipe-target" id="rsc-name-${i}" data-rsc-field="title" data-rsc-i="${i}"></h3>
+      </div>
+      <div class="rsc-main">
+        <p class="res-text lang-wipe-target" data-rsc-field="summary" data-rsc-i="${i}"></p>
+        <dl class="rsc-stats">
+          <div><dt class="res-label lang-wipe-target" data-rsc-t="rscPages"></dt><dd data-rsc-pages="${i}"></dd></div>
+          <div><dt class="res-label lang-wipe-target" data-rsc-t="rscFigures"></dt><dd>${escapeHtml(a.figures ?? "—")}</dd></div>
+          <div><dt class="res-label lang-wipe-target" data-rsc-t="rscRefs"></dt><dd>${escapeHtml(a.references ?? "—")}</dd></div>
+        </dl>
+        <div class="rsc-actions">
+          ${a.files && a.files.en ? `<a class="res-pill" href="${escapeHtml(researchPath(a.files.en))}" target="_blank" rel="noopener" hreflang="en"><span lang="en">Read PDF (EN)</span><span class="sr-only" data-rsc-t="resNewTab"></span></a>` : ""}
+          ${a.files && a.files.es ? `<a class="res-pill" href="${escapeHtml(researchPath(a.files.es))}" target="_blank" rel="noopener" hreflang="es"><span lang="es">Leer PDF (ES)</span><span class="sr-only" data-rsc-t="resNewTab"></span></a>` : ""}
+          <button type="button" class="res-pill rsc-cite" data-rsc-cite="${i}"><span class="rsc-cite-label lang-wipe-target" data-rsc-t="rscCite"></span></button>
+          ${doi ? `<a class="rsc-doi animated-underline" href="https://doi.org/${escapeHtml(doi)}" target="_blank" rel="noopener">DOI: ${escapeHtml(doi)}<span class="sr-only" data-rsc-t="resNewTab"></span></a>` : ""}
+        </div>
+        <p class="res-hint rsc-ai-note lang-wipe-target" data-rsc-t="rscAiNote"></p>
+      </div>
+    </article>`;
+  }).join("") + '<p class="sr-only" id="rsc-live" aria-live="polite"></p>';
+}
+
+function loadResearchCovers(modal) {
+  modal.querySelectorAll("img[data-src]").forEach((el) => { if (el.dataset.src) { el.src = el.dataset.src; el.removeAttribute("data-src"); } });
+}
+
+function updateResearchText() {
+  const t = translations[currentLang];
+  const modal = document.getElementById("research-modal");
+  if (!modal) return;
+  const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setEl("rsc-kicker", t.rscKicker); setEl("rsc-title", t.rscTitle); setEl("rsc-intro", t.rscIntro); setEl("rsc-bib-text", t.rscBib);
+  const docLang = researchDocLang();
+  modal.querySelectorAll("[data-rsc-t]").forEach((el) => { el.textContent = el.classList.contains("sr-only") ? ` (${t[el.dataset.rscT]})` : t[el.dataset.rscT]; });
+  modal.querySelectorAll("[data-rsc-field]").forEach((el) => { const f = researchData[+el.dataset.rscI][el.dataset.rscField]; el.textContent = f[currentLang] || f.en; });
+  modal.querySelectorAll("[data-rsc-type]").forEach((el) => { const type = researchData[+el.dataset.rscType].type; el.textContent = (t.rscTypes && t.rscTypes[type]) || type; });
+  modal.querySelectorAll("[data-rsc-version]").forEach((el) => { el.textContent = `${t.rscVersion} ${researchData[+el.dataset.rscVersion].version}`; });
+  modal.querySelectorAll("[data-rsc-date]").forEach((el) => { el.textContent = researchDate(researchData[+el.dataset.rscDate]); });
+  modal.querySelectorAll("[data-rsc-pages]").forEach((el) => { const p = researchData[+el.dataset.rscPages].pages || {}; el.textContent = p[docLang] ?? p.en ?? "—"; });
+  modal.querySelectorAll("[data-rsc-cover]").forEach((img) => {
+    const a = researchData[+img.dataset.rscCover];
+    const src = researchPath((a.covers && (a.covers[docLang] || a.covers.en)) || "");
+    // Mientras el modal no se haya abierto, la portada queda en data-src (no se descarga).
+    if (img.hasAttribute("data-src")) img.dataset.src = src; else if (img.getAttribute("src") !== src) img.src = src;
+    img.alt = t.rscCoverAlt.replace("{title}", a.title[currentLang] || a.title.en);
+  });
+  modal.querySelectorAll(".rsc-cite").forEach((btn) => { btn.classList.remove("copied"); clearTimeout(btn._resetTimer); });
+  const bib = document.getElementById("rsc-bib-link"); if (bib) bib.setAttribute("aria-label", t.rscBib);
+}
+
+fetch(RESEARCH_DIR + "research.json")
+  .then((r) => { if (!r.ok) throw new Error(`research.json ${r.status}`); return r.json(); })
+  .then((json) => {
+    researchData = Array.isArray(json.articles) ? json.articles : [];
+    buildResearchCards(); updateResearchText();
+    const modal = document.getElementById("research-modal");
+    if (modal && modal.getAttribute("aria-hidden") === "false") loadResearchCovers(modal);
+  })
+  .catch((err) => { console.warn("Research: no se pudo cargar research.json", err); });
+
 function updateUI_Language() {
   const t = translations[currentLang];
   const setEl = (id, val) => { const el = document.getElementById(id); if(el) el.innerHTML = val; };
-  setEl("pl-role", t.role); setEl("open-about-btn", t.aboutBtn); setEl("about-title", t.aboutTitle); setEl("open-resources-btn", t.resBtn); updateResourcesText();
+  setEl("pl-role", t.role); setEl("open-about-btn", t.aboutBtn); setEl("about-title", t.aboutTitle); setEl("open-resources-btn", t.resBtn); updateResourcesText(); setEl("open-research-btn", t.rscBtn); updateResearchText();
   setEl("tech-cat-1", t.techCat1); setEl("tech-cat-2", t.techCat2); setEl("tech-cat-3", t.techCat3);
   setEl("tech-cat-4", t.techCat4); setEl("tech-cat-5", t.techCat5); setEl("tech-cat-6", t.techCat6); setEl("tech-cat-7", t.techCat7); setEl("tech-cat-8", t.techCat8);
   setEl("about-title-exp", t.expTitle); setEl("about-title-edu", t.eduTitle); renderAboutLists();
@@ -680,6 +781,8 @@ const pCanvas = document.getElementById("project-particles"); const pCtx = pCanv
 const aCanvas = document.getElementById("about-particles"); const aCtx = aCanvas ? aCanvas.getContext("2d") : null;
 const rCanvas = document.getElementById("resources-particles"); const rCtx = rCanvas ? rCanvas.getContext("2d") : null;
 let rWidth, rHeight, resParticles = [], resourcesParticlesActive = false;
+const sCanvas = document.getElementById("research-particles"); const sCtx = sCanvas ? sCanvas.getContext("2d") : null;
+let sWidth, sHeight, rscParticles = [], researchParticlesActive = false;
 let pWidth, pHeight, projParticles = [], aWidth, aHeight, aboutParticles = [];
 // Cada lienzo de partículas solo se dibuja mientras su vista está visible (detalle de proyecto / modal About), no a 60 fps todo el tiempo.
 let projParticlesActive = false, aboutParticlesActive = false;
@@ -687,12 +790,14 @@ let projParticlesActive = false, aboutParticlesActive = false;
 function initParticlesSystems() {
   if(pCanvas) { pWidth = pCanvas.width = window.innerWidth; pHeight = pCanvas.height = window.innerHeight; projParticles = []; for (let i = 0; i < 90; i++) projParticles.push({ x: Math.random() * pWidth, y: Math.random() * pHeight, r: Math.random() * 1.5 + 0.5, vx: (Math.random() - 0.5) * 0.3, vy: -0.2 - Math.random() * 0.4, baseAlpha: Math.random() * 0.4 + 0.2 }); }
   if(aCanvas) { aWidth = aCanvas.width = window.innerWidth; aHeight = aCanvas.height = window.innerHeight; aboutParticles = []; for (let i = 0; i < 80; i++) aboutParticles.push({ x: Math.random() * aWidth, y: Math.random() * aHeight, r: Math.random() * 1.5 + 0.5, vx: (Math.random() - 0.5) * 0.3, vy: -0.1 - Math.random() * 0.3, baseAlpha: Math.random() * 0.4 + 0.1 }); }
+  if(sCanvas) { sWidth = sCanvas.width = window.innerWidth; sHeight = sCanvas.height = window.innerHeight; rscParticles = []; for (let i = 0; i < 80; i++) rscParticles.push({ x: Math.random() * sWidth, y: Math.random() * sHeight, r: Math.random() * 1.5 + 0.5, vx: (Math.random() - 0.5) * 0.3, vy: -0.1 - Math.random() * 0.3, baseAlpha: Math.random() * 0.4 + 0.1 }); }
   if(rCanvas) { rWidth = rCanvas.width = window.innerWidth; rHeight = rCanvas.height = window.innerHeight; resParticles = []; for (let i = 0; i < 80; i++) resParticles.push({ x: Math.random() * rWidth, y: Math.random() * rHeight, r: Math.random() * 1.5 + 0.5, vx: (Math.random() - 0.5) * 0.3, vy: -0.1 - Math.random() * 0.3, baseAlpha: Math.random() * 0.4 + 0.1 }); }
 }
 function drawParticles() {
   if(pCtx && projParticlesActive) { pCtx.clearRect(0, 0, pWidth, pHeight); projParticles.forEach((p) => { p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = pWidth; if (p.x > pWidth) p.x = 0; if (p.y < 0) p.y = pHeight; if (p.y > pHeight) p.y = 0; pCtx.beginPath(); pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); pCtx.fillStyle = `rgba(255, 255, 255, ${p.baseAlpha * Math.pow(1 - p.y / pHeight, 1.5)})`; pCtx.fill(); }); }
   if(aCtx && aboutParticlesActive) { aCtx.clearRect(0, 0, aWidth, aHeight); aboutParticles.forEach((p) => { p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = aWidth; if (p.x > aWidth) p.x = 0; if (p.y < 0) p.y = aHeight; if (p.y > aHeight) p.y = 0; aCtx.beginPath(); aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); aCtx.fillStyle = `rgba(255, 255, 255, ${p.baseAlpha})`; aCtx.fill(); }); }
   if(rCtx && resourcesParticlesActive) { rCtx.clearRect(0, 0, rWidth, rHeight); resParticles.forEach((p) => { p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = rWidth; if (p.x > rWidth) p.x = 0; if (p.y < 0) p.y = rHeight; if (p.y > rHeight) p.y = 0; rCtx.beginPath(); rCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); rCtx.fillStyle = `rgba(255, 255, 255, ${p.baseAlpha})`; rCtx.fill(); }); }
+  if(sCtx && researchParticlesActive) { sCtx.clearRect(0, 0, sWidth, sHeight); rscParticles.forEach((p) => { p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = sWidth; if (p.x > sWidth) p.x = 0; if (p.y < 0) p.y = sHeight; if (p.y > sHeight) p.y = 0; sCtx.beginPath(); sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); sCtx.fillStyle = `rgba(255, 255, 255, ${p.baseAlpha})`; sCtx.fill(); }); }
   requestAnimationFrame(drawParticles);
 }
 initParticlesSystems(); drawParticles(); window.addEventListener("resize", initParticlesSystems);
@@ -1189,7 +1294,7 @@ function setupAboutReveals() {
   });
 }
 
-// Apertura / cierre compartidos por los modales del header (About y Resources): misma animación de carta,
+// Apertura / cierre compartidos por los modales del header (About, Resources y Research): misma animación de carta,
 // mismo cierre, Escape, foco que entra al modal y regresa al enlace que lo abrió, y Tab atrapado dentro.
 let modalBusy = false, activeModal = null, modalReturnFocus = null;
 
@@ -1213,11 +1318,11 @@ function openFlipModal(modal, trigger, { onShow, onDone } = {}) {
     .to(wrapper, { rotationY: 0, duration: 0.75, ease: "power3.out" }, 0.7);
 }
 
-function closeFlipModal(modal, { onHide } = {}) {
+function closeFlipModal(modal, { onHide, onClosed } = {}) {
   if (!modal || modalBusy || activeModal !== modal) return;
   modalBusy = true;
   const wrapper = modal.querySelector(".about-wrapper");
-  const tl = gsap.timeline({ onComplete: () => { modalBusy = false; activeModal = null; lenis.start(); gsap.set(items, { clearProps: "rotationY,transformPerspective" }); gsap.set(wrapper, { clearProps: "all" }); } });
+  const tl = gsap.timeline({ onComplete: () => { modalBusy = false; activeModal = null; lenis.start(); gsap.set(items, { clearProps: "rotationY,transformPerspective" }); gsap.set(wrapper, { clearProps: "all" }); if (onClosed) onClosed(); } });
   tl.to(wrapper, { rotationY: 90, duration: 0.5, ease: "power2.in" }, 0)
     .add(() => {
       modal.style.display = "none"; modal.setAttribute("aria-hidden", "true"); gsap.set(modal, { opacity: 0 });
@@ -1231,14 +1336,14 @@ function closeFlipModal(modal, { onHide } = {}) {
 }
 
 const openAbout = () => openFlipModal(modalAbout, btnAbout, { onShow: () => { aboutParticlesActive = true; }, onDone: setupAboutReveals });
-const closeAbout = () => {
+const closeAbout = ({ onClosed } = {}) => {
   if (modalBusy || activeModal !== modalAbout) return;
   aboutScrollTriggers.forEach((st) => st.kill()); aboutScrollTriggers = [];
-  closeFlipModal(modalAbout, { onHide: () => { aboutParticlesActive = false; } });
+  closeFlipModal(modalAbout, { onHide: () => { aboutParticlesActive = false; }, onClosed });
 };
 if (btnAbout && modalAbout) btnAbout.addEventListener("click", (e) => { e.preventDefault(); openAbout(); });
 const cab = document.getElementById("close-about-btn");
-if (cab && modalAbout) cab.addEventListener("click", closeAbout);
+if (cab && modalAbout) cab.addEventListener("click", () => closeAbout());
 
 // ===== Resources (Claude skills) =====
 const btnResources = document.getElementById("open-resources-btn"), modalResources = document.getElementById("resources-modal");
@@ -1257,11 +1362,31 @@ if (btnResources && modalResources) btnResources.addEventListener("click", (e) =
 const crb = document.getElementById("close-resources-btn");
 if (crb && modalResources) crb.addEventListener("click", closeResources);
 
+// ===== Research (artículos de revisión) =====
+const btnResearch = document.getElementById("open-research-btn"), modalResearch = document.getElementById("research-modal");
+const openResearch = () => openFlipModal(modalResearch, btnResearch, {
+  onShow: () => {
+    researchParticlesActive = true;
+    loadResearchCovers(modalResearch); // las portadas solo se descargan al abrir el modal
+    gsap.fromTo(modalResearch.querySelectorAll(".rsc-card"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, delay: 0.45, ease: "power3.out" });
+  },
+});
+const closeResearch = () => closeFlipModal(modalResearch, { onHide: () => { researchParticlesActive = false; } });
+if (btnResearch && modalResearch) btnResearch.addEventListener("click", (e) => { e.preventDefault(); openResearch(); });
+const crsb = document.getElementById("close-research-btn");
+if (crsb && modalResearch) crsb.addEventListener("click", closeResearch);
+// Enlace de la tarjeta "Now" del About: cierra About y, al terminar, abre Research (el foco regresa al enlace del header).
+if (modalAbout && modalResearch) modalAbout.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-open-research]")) return;
+  e.preventDefault();
+  closeAbout({ onClosed: openResearch });
+});
+
 document.addEventListener("keydown", (e) => {
   if (!activeModal) return;
   if (e.key === "Escape") {
     e.preventDefault();
-    if (activeModal === modalAbout) closeAbout(); else if (activeModal === modalResources) closeResources();
+    if (activeModal === modalAbout) closeAbout(); else if (activeModal === modalResources) closeResources(); else if (activeModal === modalResearch) closeResearch();
     return;
   }
   if (e.key !== "Tab") return;
@@ -1298,5 +1423,24 @@ if (modalResources) {
     btn.focus({ preventScroll: true });
     clearTimeout(btn._resetTimer);
     btn._resetTimer = setTimeout(() => { btn.classList.remove("copied"); if (label) label.textContent = translations[currentLang].resCopy; }, 2000);
+  });
+}
+
+// Botón "Cite" de Research: copia la cita en texto y muestra "Copied" (mismos textos y comportamiento que Copy de Resources).
+if (modalResearch) {
+  modalResearch.addEventListener("click", async (e) => {
+    const btn = e.target.closest(".rsc-cite");
+    if (!btn) return;
+    const article = researchData[+btn.dataset.rscCite];
+    if (!article) return;
+    const t = translations[currentLang];
+    const ok = await copyToClipboard(researchCitation(article));
+    const label = btn.querySelector(".rsc-cite-label"), live = document.getElementById("rsc-live");
+    btn.classList.toggle("copied", ok);
+    if (label) label.textContent = ok ? t.resCopied : t.resCopyFail;
+    if (live) live.textContent = ok ? t.resCopied : t.resCopyFail;
+    btn.focus({ preventScroll: true });
+    clearTimeout(btn._resetTimer);
+    btn._resetTimer = setTimeout(() => { btn.classList.remove("copied"); if (label) label.textContent = translations[currentLang].rscCite; }, 2000);
   });
 }

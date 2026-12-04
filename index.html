@@ -267,6 +267,103 @@
         ]
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": "Planet Formation: From Collapsing Cloud Cores to Mature Planetary Systems",
+        "alternativeHeadline": "Formación planetaria: de los núcleos de nubes en colapso a los sistemas planetarios maduros",
+        "abstract": "A review that follows planet formation from the collapse of a cloud core to mature planetary systems: disks, dust growth and drift, planetesimals, pebble accretion, giant planets, migration and exoplanet demographics. It includes 15 original figures built from analytic models, and every number was recalculated independently.",
+        "author": {
+          "@type": "Person",
+          "name": "Marcus Escalona",
+          "url": "https://marcusescalona.art"
+        },
+        "datePublished": "2026-11",
+        "dateModified": "2026-12",
+        "inLanguage": [
+          "en",
+          "es"
+        ],
+        "url": "https://marcusescalona.art/assets/research/planet-formation/planet-formation-review-v1.1-en.pdf",
+        "version": "1.1",
+        "genre": "Review article",
+        "keywords": [
+          "planet formation",
+          "protoplanetary disks",
+          "planetesimals",
+          "pebble accretion",
+          "streaming instability",
+          "giant planets",
+          "planet migration",
+          "exoplanets"
+        ],
+        "image": "https://marcusescalona.art/assets/research/planet-formation/cover-en.webp",
+        "encoding": [
+          {
+            "@type": "MediaObject",
+            "contentUrl": "https://marcusescalona.art/assets/research/planet-formation/planet-formation-review-v1.1-en.pdf",
+            "encodingFormat": "application/pdf",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "MediaObject",
+            "contentUrl": "https://marcusescalona.art/assets/research/planet-formation/formacion-planetaria-revision-v1.1-es.pdf",
+            "encodingFormat": "application/pdf",
+            "inLanguage": "es"
+          }
+        ],
+        "isAccessibleForFree": true
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": "Gravitational Waves: From Einstein’s Equations to Detection",
+        "alternativeHeadline": "Ondas gravitacionales: de las ecuaciones de Einstein a la detección",
+        "abstract": "An undergraduate-level synthesis of gravitational-wave physics: linearized Einstein equations, the two polarizations, the quadrupole formula, the inspiral, merger and ringdown of compact binaries, the Hulse–Taylor pulsar and detection with laser interferometers. Every number taken from the sources was recalculated, and the discrepancies are documented.",
+        "author": {
+          "@type": "Person",
+          "name": "Marcus Escalona",
+          "url": "https://marcusescalona.art"
+        },
+        "datePublished": "2026-12",
+        "dateModified": "2026-12",
+        "inLanguage": [
+          "en",
+          "es"
+        ],
+        "url": "https://marcusescalona.art/assets/research/gravitational-waves/gravitational-waves-review-v1.0-en.pdf",
+        "version": "1.0",
+        "genre": "Synthesis review",
+        "keywords": [
+          "gravitational waves",
+          "general relativity",
+          "quadrupole formula",
+          "compact binaries",
+          "PSR B1913+16",
+          "LIGO",
+          "interferometry"
+        ],
+        "image": "https://marcusescalona.art/assets/research/gravitational-waves/cover-en.webp",
+        "encoding": [
+          {
+            "@type": "MediaObject",
+            "contentUrl": "https://marcusescalona.art/assets/research/gravitational-waves/gravitational-waves-review-v1.0-en.pdf",
+            "encodingFormat": "application/pdf",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "MediaObject",
+            "contentUrl": "https://marcusescalona.art/assets/research/gravitational-waves/ondas-gravitacionales-revision-v1.0-es.pdf",
+            "encodingFormat": "application/pdf",
+            "inLanguage": "es"
+          }
+        ],
+        "isAccessibleForFree": true
+      }
+    </script>
     <!-- JSON-LD:END -->
 
   </head>
@@ -314,6 +411,7 @@
           <article class="about-card">
             <h3 class="about-card-title lang-wipe-target" id="about-now-title"></h3>
             <p class="lang-wipe-target" id="about-now"></p>
+            <p class="about-card-extra lang-wipe-target" id="about-now-research"></p>
           </article>
           <article class="about-card">
             <h3 class="about-card-title lang-wipe-target" id="about-how-title"></h3>
@@ -523,6 +621,37 @@
       </div>
     </div>
 
+    <div id="research-modal" class="site-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="rsc-title" aria-hidden="true">
+      <div class="fluid-bg">
+        <div class="fluid-blob blob-1"></div>
+        <div class="fluid-blob blob-2"></div>
+        <div class="fluid-blob blob-3"></div>
+      </div>
+      <canvas id="research-particles"></canvas>
+      <div class="about-wrapper resources-wrapper">
+        <button type="button" class="close-about-btn animated-underline" id="close-research-btn">
+          <span style="opacity: 0; visibility: hidden; display: flex; gap: 8px" aria-hidden="true">
+            <span class="about-x-icon">✕</span><span class="about-btn-text">CLOSE</span>
+          </span>
+          <span class="layer base-layer">
+            <span class="about-x-icon" aria-hidden="true">✕</span><span class="about-btn-text">CLOSE</span>
+          </span>
+          <span class="layer hover-layer" aria-hidden="true">
+            <span class="about-x-icon">✕</span><span class="about-btn-text">CLOSE</span>
+          </span>
+        </button>
+        <div class="res-hero">
+          <span class="about-kicker lang-wipe-target" id="rsc-kicker">Research</span>
+          <h2 class="about-headline lang-wipe-target" id="rsc-title" tabindex="-1" data-modal-focus>Physics reviews</h2>
+          <p class="about-lead lang-wipe-target" id="rsc-intro"></p>
+        </div>
+        <div class="res-grid rsc-grid" id="rsc-grid"></div>
+        <a class="res-repo-link animated-underline" id="rsc-bib-link" href="assets/research/citations.bib" target="_blank" rel="noopener" type="application/x-bibtex">
+          <span class="lang-wipe-target" id="rsc-bib-text">BibTeX citations</span><span class="res-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
     <div class="bg-layer"></div>
     <div class="giant-text-layer" id="giant-layer"><h1 id="dynamic-title">EBVG</h1></div>
 
@@ -537,6 +666,7 @@
           <div class="lang-options" id="lang-options-container"></div>
         </div>
         <a href="#" class="nav-info lang-wipe-target animated-underline" id="open-resources-btn" aria-haspopup="dialog" aria-controls="resources-modal">Resources</a>
+        <a href="#" class="nav-info lang-wipe-target animated-underline" id="open-research-btn" aria-haspopup="dialog" aria-controls="research-modal">Research</a>
         <a href="#" class="nav-info lang-wipe-target animated-underline" id="open-about-btn">About Me</a>
       </div>
     </header>
@@ -652,6 +782,8 @@
       <li><a href="https://nimio-levels.netlify.app/login">NIMIO LEVELS</a></li>
       <li><a href="https://github.com/MarcusPicazo/claude-skills/tree/main/landing-cinematica">Claude skill: landing-cinematica</a></li>
       <li><a href="https://github.com/MarcusPicazo/claude-skills/tree/main/experiencia-3d-educativa">Claude skill: experiencia-3d-educativa</a></li>
+      <li><a href="assets/research/planet-formation/planet-formation-review-v1.1-en.pdf">Planet Formation: From Collapsing Cloud Cores to Mature Planetary Systems (PDF, EN)</a> · <a href="assets/research/planet-formation/formacion-planetaria-revision-v1.1-es.pdf" lang="es">Formación planetaria: de los núcleos de nubes en colapso a los sistemas planetarios maduros (PDF, ES)</a></li>
+      <li><a href="assets/research/gravitational-waves/gravitational-waves-review-v1.0-en.pdf">Gravitational Waves: From Einstein’s Equations to Detection (PDF, EN)</a> · <a href="assets/research/gravitational-waves/ondas-gravitacionales-revision-v1.0-es.pdf" lang="es">Ondas gravitacionales: de las ecuaciones de Einstein a la detección (PDF, ES)</a></li>
     </ul>
   </noscript>
   <!-- NOSCRIPT-PROJECTS:END -->
