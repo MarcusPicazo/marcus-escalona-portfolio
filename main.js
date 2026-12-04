@@ -229,7 +229,8 @@ const resourcesData = [
   {
     id: "landing-cinematica",
     url: "https://github.com/MarcusPicazo/claude-skills/tree/main/landing-cinematica",
-    gif: "assets/claude-skills/landing-cinematica.gif",
+    // Demo: video de la landing de Aura, el proyecto real del que salió esta skill.
+    gif: "assets/aura-landing/aura-landing-video.mp4",
     desc: {
       en: "Scroll-driven animated landing pages in two styles: product / startup and cinematic walkthrough.",
       es: "Landings animadas por scroll en dos estilos: producto / startup y recorrido cinematográfico.",
@@ -243,10 +244,10 @@ const resourcesData = [
       ca: "“Vull una pàgina cinematogràfica per a un hotel boutique que faci sentir que hi entres caminant.”"
     },
     alt: {
-      en: "Demo: scrolling through a cinematic landing page for a fictional seaside boutique hotel; the background frames crossfade and zoom while text stops pass by, ending on a booking form.",
-      es: "Demo: recorrido con scroll por la landing cinematográfica de un hotel boutique ficticio frente al mar; los fotogramas del fondo se funden y se acercan mientras pasan las paradas de texto, y termina en un formulario de reserva.",
-      it: "Demo: scorrimento di una landing page cinematografica per un hotel boutique fittizio sul mare; i fotogrammi di sfondo sfumano e si avvicinano mentre scorrono i testi, fino a un modulo di prenotazione.",
-      ca: "Demo: recorregut amb scroll per la landing cinematogràfica d'un hotel boutique fictici davant del mar; els fotogrames del fons es fonen i s'apropen mentre passen les parades de text, i acaba en un formulari de reserva."
+      en: "Demo: the Aura landing page, the real project this skill was built from, scrolling as a cinematic journey through a residential tower for a fictional development: aerial view, facade, lobby, pool, apartment and rooftop.",
+      es: "Demo: la landing de Aura, el proyecto real del que salió esta skill, recorrida con scroll como un viaje cinematográfico por una torre residencial de un desarrollo ficticio: vista aérea, fachada, lobby, alberca, departamento y roof garden.",
+      it: "Demo: la landing page di Aura, il progetto reale da cui nasce questa skill, percorsa con lo scroll come un viaggio cinematografico in una torre residenziale di uno sviluppo fittizio: vista aerea, facciata, lobby, piscina, appartamento e terrazza.",
+      ca: "Demo: la landing d'Aura, el projecte real del qual va sortir aquesta skill, recorreguda amb scroll com un viatge cinematogràfic per una torre residencial d'un desenvolupament fictici: vista aèria, façana, vestíbul, piscina, apartament i terrat."
     }
   },
   {
@@ -558,7 +559,9 @@ function buildResourcesCards() {
     const install = `git clone ${RESOURCES_REPO}.git\nmkdir -p ~/.claude/skills && cp -r claude-skills/${r.id} ~/.claude/skills/`;
     return `<article class="res-card" aria-labelledby="res-name-${i}">
       <div class="res-media">${r.gif
-        ? `<img data-src="${r.gif}" alt="" data-res-alt="${i}" loading="lazy" decoding="async" width="800" height="450">`
+        ? (/\.(mp4|webm)$/i.test(r.gif)
+          ? `<video data-src="${r.gif}" aria-label="" data-res-alt="${i}" muted loop playsinline preload="none" width="800" height="450"></video>`
+          : `<img data-src="${r.gif}" alt="" data-res-alt="${i}" loading="lazy" decoding="async" width="800" height="450">`)
         : `<div class="res-media-placeholder" aria-hidden="true"><span class="res-prompt">&gt;</span><code>/${escapeHtml(r.id)}</code><span class="res-caret"></span></div>`}</div>
       <div class="res-body">
         <h3 class="res-name" id="res-name-${i}"><code>${escapeHtml(r.id)}</code></h3>
@@ -586,7 +589,7 @@ function updateResourcesText() {
   setEl("res-kicker", t.resKicker); setEl("res-title", t.resTitle); setEl("res-intro", t.resIntro); setEl("res-note", t.resNote); setEl("res-repo-text", t.resRepo);
   modal.querySelectorAll("[data-res-t]").forEach((el) => { el.textContent = el.classList.contains("sr-only") ? ` (${t[el.dataset.resT]})` : t[el.dataset.resT]; });
   modal.querySelectorAll("[data-res-field]").forEach((el) => { el.textContent = resourcesData[+el.dataset.resI][el.dataset.resField][currentLang]; });
-  modal.querySelectorAll("[data-res-alt]").forEach((img) => { img.alt = resourcesData[+img.dataset.resAlt].alt[currentLang]; });
+  modal.querySelectorAll("[data-res-alt]").forEach((el) => { const t = resourcesData[+el.dataset.resAlt].alt[currentLang]; if (el.tagName === "VIDEO") el.setAttribute("aria-label", t); else el.alt = t; });
   modal.querySelectorAll(".res-copy").forEach((btn) => btn.classList.remove("copied"));
   const repoLink = document.getElementById("res-repo-link"); if (repoLink) repoLink.setAttribute("aria-label", `${t.resRepo} (${t.resNewTab})`);
 }
@@ -1243,11 +1246,13 @@ const openResources = () => openFlipModal(modalResources, btnResources, {
   onShow: () => {
     resourcesParticlesActive = true;
     // Los GIF (varios MB) solo se descargan la primera vez que se abre el modal.
-    modalResources.querySelectorAll("img[data-src]").forEach((img) => { img.src = img.dataset.src; img.removeAttribute("data-src"); });
+    modalResources.querySelectorAll("img[data-src], video[data-src]").forEach((el) => { el.src = el.dataset.src; el.removeAttribute("data-src"); });
+    // Los videos de demo solo se reproducen con el modal abierto (sin sonido, en bucle).
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) modalResources.querySelectorAll(".res-media video").forEach((v) => { v.play().catch(() => {}); });
     gsap.fromTo(modalResources.querySelectorAll(".res-card"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, delay: 0.45, ease: "power3.out" });
   },
 });
-const closeResources = () => closeFlipModal(modalResources, { onHide: () => { resourcesParticlesActive = false; } });
+const closeResources = () => closeFlipModal(modalResources, { onHide: () => { resourcesParticlesActive = false; modalResources.querySelectorAll(".res-media video").forEach((v) => v.pause()); } });
 if (btnResources && modalResources) btnResources.addEventListener("click", (e) => { e.preventDefault(); openResources(); });
 const crb = document.getElementById("close-resources-btn");
 if (crb && modalResources) crb.addEventListener("click", closeResources);
