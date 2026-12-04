@@ -212,7 +212,7 @@ const educationData = {
 //   1. Copia uno de los objetos de abajo y cámbiale los datos:
 //      - id:      nombre exacto de la carpeta de la skill en el repo (también se usa en el comando de instalación).
 //      - url:     carpeta de la skill en GitHub (RESOURCES_REPO + "/tree/main/" + id).
-//      - gif:     ruta del GIF de demostración, p. ej. "assets/claude-skills/<id>.gif" (ideal 800×500, proporción 8:5;
+//      - gif:     ruta del GIF de demostración, p. ej. "assets/claude-skills/<id>.gif" (ideal 800×450, proporción 16:9;
 //                 otras proporciones se recortan para llenar el marco). Usa null mientras no tengas el GIF: la tarjeta
 //                 muestra un marco con el comando de la skill en su lugar y no se pide ningún archivo.
 //      - desc:    qué hace, en una línea.            } los tres con los 4 idiomas:
@@ -554,7 +554,7 @@ function buildResourcesCards() {
     const install = `git clone ${RESOURCES_REPO}.git\nmkdir -p ~/.claude/skills && cp -r claude-skills/${r.id} ~/.claude/skills/`;
     return `<article class="res-card" aria-labelledby="res-name-${i}">
       <div class="res-media">${r.gif
-        ? `<img data-src="${r.gif}" alt="" data-res-alt="${i}" loading="lazy" decoding="async" width="800" height="500">`
+        ? `<img data-src="${r.gif}" alt="" data-res-alt="${i}" loading="lazy" decoding="async" width="800" height="450">`
         : `<div class="res-media-placeholder" aria-hidden="true"><span class="res-prompt">&gt;</span><code>/${escapeHtml(r.id)}</code><span class="res-caret"></span></div>`}</div>
       <div class="res-body">
         <h3 class="res-name" id="res-name-${i}"><code>${escapeHtml(r.id)}</code></h3>
