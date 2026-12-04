@@ -721,6 +721,7 @@ function updateUI_Language() {
     if(!data) return;
     const cat = item.querySelector(".item-category"); if(cat) cat.innerText = data.category[currentLang];
     const tit = item.querySelector(".item-title"); if(tit) tit.innerText = data.title[currentLang];
+    const lbl = item.querySelector(".item-label"); if(lbl) lbl.innerText = data.title[currentLang];
     const exp = item.querySelector(".explore-text"); if(exp) exp.innerText = t.explore;
   });
 
@@ -806,8 +807,8 @@ const track = document.querySelector(".gallery-track");
 const bgLayer = document.querySelector(".bg-layer");
 const titleContainer = document.getElementById("dynamic-title");
 
-// Modo táctil / celular: pantallas angostas o sin hover (teléfonos y tablets). Ahí no hay cursor, así que las tarjetas
-// quedan abiertas (CSS), se abren con un toque y el fondo toma el color de la tarjeta centrada. El escritorio con mouse no entra aquí.
+// Modo táctil / celular: pantallas angostas o sin hover (teléfonos y tablets). Ahí no hay cursor: la galería es vertical (scroll normal
+// de la página, sin pin) y se abre la tarjeta que está en el centro de la pantalla (ver "Galería vertical"). El escritorio con mouse no entra aquí.
 const touchLayoutQuery = window.matchMedia("(max-width: 820px), (hover: none)");
 const isTouchLayout = () => touchLayoutQuery.matches;
 
@@ -822,7 +823,7 @@ if (track) {
         mediaContent += `<video src="${proj.mainImg}" loop muted playsinline preload="metadata" class="gallery-video"></video>`;
     }
 
-    return `<div class="gallery-item" data-index="${index}" data-id="${proj.id}"><div class="img-wrapper">${mediaContent}</div><div class="explore-indicator lang-wipe-target"><div class="explore-bg"></div><span class="explore-text">EXPLORE</span></div><div class="item-info"><span class="item-category lang-wipe-target">${proj.category.en}</span><h2 class="item-title lang-wipe-target">${proj.title.en}</h2></div></div>`;
+    return `<div class="gallery-item" data-index="${index}" data-id="${proj.id}"><div class="img-wrapper">${mediaContent}</div><div class="explore-indicator lang-wipe-target"><div class="explore-bg"></div><span class="explore-text">EXPLORE</span></div><div class="item-info"><span class="item-category lang-wipe-target">${proj.category.en}</span><h2 class="item-title lang-wipe-target">${proj.title.en}</h2></div><span class="item-label lang-wipe-target" aria-hidden="true">${proj.title.en}</span></div>`;
   }).join("");
 }
 
@@ -867,7 +868,7 @@ gsap.ticker.add(() => {
   if (dt > 0) trackSpeed += (Math.abs(x - trackLastX) / dt * 1000 - trackSpeed) * 0.4;
   trackLastX = x; trackLastT = now;
   if (trackSpeed > GALLERY_SETTLE_SPEED) trackFastAt = now;
-  if (isTouchLayout()) syncTouchColor(); else updateScrollFx();
+  if (isTouchLayout()) updateMobileGallery(); else updateScrollFx();
 });
 const galleryIsMoving = () => trackSpeed > GALLERY_SETTLE_SPEED || performance.now() - trackFastAt < 220;
 
@@ -915,33 +916,167 @@ function updateScrollFx() {
   }
 }
 
-// En modo táctil el fondo toma el color de la tarjeta que está más cerca del centro de la pantalla.
-let lastTouchIdx = -1;
-function syncTouchColor() {
-  if (!bgLayer || !track || currentOpenProjectIndex !== null || items.length < 2) return;
-  const step = items[1].offsetLeft - items[0].offsetLeft;
-  if (step <= 0) return;
-  const x = gsap.getProperty(track, "x");
-  const idx = Math.max(0, Math.min(items.length - 1, Math.round((window.innerWidth / 2 - x - items[0].offsetLeft - items[0].offsetWidth / 2) / step)));
-  if (idx === lastTouchIdx) return;
-  lastTouchIdx = idx;
-  bgLayer.style.backgroundColor = projectsData[idx].color;
-}
-
-function initGalleryScroll() {
-  const itemsContainer = document.querySelector(".horizontal-section");
+// Barras del espectro (header, solo escritorio): se crean una vez; el ScrollTrigger horizontal solo las enciende.
+const SPECTRUM_BARS = 40;
+let spectrumBars = [], lastActiveBars = -1;
+(function initSpectrum() {
   const spectrumContainer = document.getElementById("spectrum");
-  if(!itemsContainer || !spectrumContainer || !track) return;
-  const totalBars = 40;
-  for (let i = 0; i < totalBars; i++) {
+  if (!spectrumContainer) return;
+  for (let i = 0; i < SPECTRUM_BARS; i++) {
     const bar = document.createElement("div"); bar.className = "spectrum-bar"; bar.style.height = `${6 + Math.random() * 12}px`; spectrumContainer.appendChild(bar);
   }
-  const spectrumBars = document.querySelectorAll(".spectrum-bar");
-  let lastActiveBars = -1;
+  spectrumBars = [...spectrumContainer.querySelectorAll(".spectrum-bar")];
+})();
+
+// Escritorio con mouse: la sección se fija (pin) y el scroll vertical mueve la pista en horizontal. Se crea dentro de un gsap.context
+// (ver applyGalleryMode) para que al pasar a modo táctil se revierta por completo: tween, ScrollTrigger, pin-spacer y estilos en línea.
+function initGalleryScroll() {
+  const itemsContainer = document.querySelector(".horizontal-section");
+  if(!itemsContainer || !track) return;
+  lastActiveBars = -1;
   const getScrollAmount = () => -(track.scrollWidth - window.innerWidth);
-  gsap.to(track, { x: getScrollAmount, ease: "none", scrollTrigger: { trigger: itemsContainer, pin: true, scrub: isTouchLayout() ? 0.5 : 1, end: () => `+=${Math.abs(getScrollAmount()) * (isTouchLayout() ? 0.9 : 2.5)}`, invalidateOnRefresh: true, id: "galleryScroll", onUpdate: (self) => { const activeCount = Math.floor(self.progress * totalBars); if (activeCount === lastActiveBars) return; lastActiveBars = activeCount; spectrumBars.forEach((bar, index) => { if (index <= activeCount) bar.classList.add("active"); else bar.classList.remove("active"); }); } } });
+  gsap.to(track, { x: getScrollAmount, ease: "none", scrollTrigger: { trigger: itemsContainer, pin: true, scrub: 1, end: () => `+=${Math.abs(getScrollAmount()) * 2.5}`, invalidateOnRefresh: true, id: "galleryScroll", onUpdate: (self) => { const activeCount = Math.floor(self.progress * SPECTRUM_BARS); if (activeCount === lastActiveBars) return; lastActiveBars = activeCount; spectrumBars.forEach((bar, index) => { if (index <= activeCount) bar.classList.add("active"); else bar.classList.remove("active"); }); } } });
 }
-initGalleryScroll();
+
+// ===== Galería vertical (modo táctil) =====
+// Las tarjetas van en columna con el scroll normal de la página (sin pin ni translateX). Cada tarjeta ocupa SIEMPRE el mismo alto
+// (así nada se recorre ni salta el scroll): lo que se anima es su contenido. Cerrada = la imagen recortada con clip-path a una franja
+// angosta centrada (el equivalente vertical de la tarjeta de 12vw), en gris; abierta = la tarjeta completa a color, con su video,
+// el nombre (.item-info) y el fondo con el color del proyecto. Se abre la tarjeta cuyo centro está más cerca del centro de la pantalla.
+const MG_CLOSED_CLIP = "inset(34% 0% 34% 0% round 6px)";
+const MG_OPEN_CLIP = "inset(0% 0% 0% 0% round 6px)";
+const MG_OPEN_FILTER = "grayscale(0%) brightness(1)";
+const MG_REST_FILTER = "grayscale(100%) brightness(0.6)";
+const MG_HYSTERESIS = 0.12; // fracción del alto de la tarjeta que la nueva debe ganar para quitarle el lugar a la abierta (evita parpadeos)
+const MG_SETTLE_MS = 180;   // tiempo sin scroll para considerar que la página se detuvo
+const mg = { mounted: false, active: -1, lastY: null, lastH: 0, movedAt: 0, settled: true, touch: null, prefetchTimer: null };
+const mgParts = [...items].map((el) => ({ el, wrap: el.querySelector(".img-wrapper"), info: el.querySelector(".item-info"), label: el.querySelector(".item-label"), vid: el.querySelector(".gallery-video"), poster: el.querySelector(".gallery-poster") }));
+const mgGalleryVisible = () => !!(track && track.offsetParent);
+const mgCenterOffset = (i) => { const r = items[i].getBoundingClientRect(); return r.top + r.height / 2 - window.innerHeight / 2; };
+
+function mgClosestCard() {
+  let best = -1, bestD = Infinity;
+  for (let i = 0; i < items.length; i++) { const d = Math.abs(mgCenterOffset(i)); if (d < bestD) { bestD = d; best = i; } }
+  return { best, bestD };
+}
+
+function mgStopVideo(p) {
+  if (p.vid) { p.vid.pause(); p.vid.currentTime = 0; p.vid.style.opacity = 0; }
+  if (p.poster) p.poster.style.opacity = 1;
+}
+
+// Abre o cierra una tarjeta. Mismas duraciones y curvas que el hover de escritorio (0.8s power4.out; etiquetas 0.4s).
+function mgSetCard(i, open, instant) {
+  const p = mgParts[i];
+  if (!p) return;
+  gsap.killTweensOf([p.wrap, p.info, p.label]);
+  const clip = open ? MG_OPEN_CLIP : MG_CLOSED_CLIP, filter = open ? MG_OPEN_FILTER : MG_REST_FILTER;
+  if (instant || FX_REDUCED_MOTION) {
+    gsap.set(p.wrap, { clipPath: clip, webkitClipPath: clip, filter });
+    if (p.info) gsap.set(p.info, { opacity: open ? 1 : 0, y: open ? 0 : 20 });
+    if (p.label) gsap.set(p.label, { opacity: open ? 0 : 1 });
+  } else {
+    gsap.to(p.wrap, { clipPath: clip, webkitClipPath: clip, filter, duration: 0.8, ease: "power4.out" });
+    if (p.info) gsap.to(p.info, open ? { opacity: 1, y: 0, duration: 0.5, delay: 0.1, ease: "power4.out" } : { opacity: 0, y: 20, duration: 0.4, ease: "power4.out" });
+    if (p.label) gsap.to(p.label, { opacity: open ? 0 : 1, duration: 0.4, ease: "power4.out" });
+  }
+  p.el.classList.toggle("is-open", open);
+  if (!open) { mgStopVideo(p); return; }
+  // Solo el video de la tarjeta abierta se reproduce; con "reducir movimiento" se queda el póster (sin autoplay).
+  if (p.vid && !FX_REDUCED_MOTION) {
+    p.vid.currentTime = 0;
+    p.vid.play().then(() => { if (mg.active !== i || !mg.mounted) { mgStopVideo(p); return; } p.vid.style.opacity = 1; if (p.poster) p.poster.style.opacity = 0; }).catch(() => {});
+  }
+}
+
+function mgActivate(i, instant) {
+  if (i < 0 || i === mg.active) return;
+  const prev = mg.active;
+  mg.active = i;
+  if (prev >= 0) mgSetCard(prev, false, instant);
+  mgSetCard(i, true, instant);
+  if (bgLayer && currentOpenProjectIndex === null) { gsap.killTweensOf(bgLayer); bgLayer.style.backgroundColor = projectsData[i].color; }
+  // Las imágenes del detalle se precargan solo si la tarjeta se queda abierta un momento (no al pasar de largo con el dedo).
+  clearTimeout(mg.prefetchTimer);
+  mg.prefetchTimer = setTimeout(() => { if (mg.active === i) prefetchProject(projectsData[i]); }, 700);
+}
+
+// Se llama en cada tick de GSAP en modo táctil; solo trabaja cuando cambia el scroll o el alto de la ventana. Mientras la página
+// se mueve, la abierta solo cede su lugar si otra le gana por un margen (histéresis, sin parpadeos entre dos tarjetas); cuando el
+// scroll se detiene, se abre siempre la que quedó más cerca del centro.
+function updateMobileGallery() {
+  if (!mg.mounted || currentOpenProjectIndex !== null || !mgGalleryVisible()) return;
+  const y = window.scrollY, h = window.innerHeight, now = performance.now();
+  if (y === mg.lastY && h === mg.lastH) {
+    if (mg.settled || now - mg.movedAt < MG_SETTLE_MS) return;
+    mg.settled = true;
+    mgActivate(mgClosestCard().best);
+    return;
+  }
+  if (mg.lastY !== null) { mg.movedAt = now; mg.settled = false; }
+  mg.lastY = y; mg.lastH = h;
+  const { best, bestD } = mgClosestCard();
+  if (best < 0 || best === mg.active) return;
+  if (mg.active >= 0 && Math.abs(mgCenterOffset(mg.active)) - bestD < items[mg.active].offsetHeight * MG_HYSTERESIS) return;
+  mgActivate(best);
+}
+
+// Estado de la galería al entrar en modo táctil, al volver del detalle o de un modal: todas cerradas menos la del centro
+// (o la que estaba abierta), sin animación para que no haya parpadeos.
+function mgSync() {
+  if (!mg.mounted || !mgGalleryVisible()) return;
+  const keep = mg.active >= 0 ? mg.active : mgClosestCard().best;
+  mg.active = -1;
+  mgParts.forEach((_, i) => { if (i !== keep) mgSetCard(i, false, true); });
+  mg.lastY = window.scrollY; mg.lastH = window.innerHeight; mg.settled = true;
+  mgActivate(keep, true);
+}
+
+function mountMobileGallery() {
+  mg.mounted = true; mg.active = -1; mg.lastY = null;
+  mgParts.forEach((_, i) => mgSetCard(i, false, true));
+  mgSync();
+}
+
+function unmountMobileGallery() {
+  if (!mg.mounted) return;
+  mg.mounted = false; mg.active = -1; mg.lastY = null;
+  mgParts.forEach((p) => {
+    gsap.killTweensOf([p.wrap, p.info, p.label]);
+    gsap.set([p.wrap, p.info, p.label].filter(Boolean), { clearProps: "all" });
+    mgStopVideo(p);
+    p.el.classList.remove("is-open");
+    if (p.vid) p.vid.style.removeProperty("opacity");
+    if (p.poster) p.poster.style.removeProperty("opacity");
+  });
+  if (bgLayer && currentOpenProjectIndex === null) bgLayer.style.backgroundColor = "#141414";
+}
+
+// Toques: tocar una tarjeta cerrada la lleva al centro (y así se abre); tocar la abierta abre el detalle. Un toque que llega
+// mientras la página aún se desliza o después de arrastrar el dedo no abre nada.
+function mgHandleTap(i) {
+  if (!mg.mounted) return true;
+  const t = mg.touch;
+  if (t && (t.moved || Math.abs(window.scrollY - t.y) > 10)) return false;
+  if (performance.now() - mg.movedAt < 120 || lenis.isStopped) return false;
+  if (i === mg.active) return true;
+  const target = window.scrollY + mgCenterOffset(i);
+  if (FX_REDUCED_MOTION) lenis.scrollTo(target, { immediate: true }); else lenis.scrollTo(target, { duration: 1.1 });
+  return false;
+}
+if (track) {
+  track.addEventListener("touchstart", (e) => { const p = e.touches[0]; mg.touch = { x: p.clientX, y0: p.clientY, y: window.scrollY, moved: false }; }, { passive: true });
+  track.addEventListener("touchmove", (e) => { const t = mg.touch, p = e.touches[0]; if (t && (Math.abs(p.clientX - t.x) > 10 || Math.abs(p.clientY - t.y0) > 10)) t.moved = true; }, { passive: true });
+}
+
+// Monta el modo que corresponde (escritorio horizontal o táctil vertical) y desmonta el otro por completo.
+let galleryModeCtx = null;
+function applyGalleryMode() {
+  if (galleryModeCtx) { galleryModeCtx.revert(); galleryModeCtx = null; }
+  unmountMobileGallery();
+  if (isTouchLayout()) { if (track) gsap.set(track, { clearProps: "transform" }); mountMobileGallery(); }
+  else galleryModeCtx = gsap.context(initGalleryScroll);
+}
 
 let hoverIntentTimer;
 let pendingHoverItem = null, hoveredItem = null;
@@ -1055,6 +1190,7 @@ items.forEach((item, index) => {
   });
 
   item.addEventListener("click", () => {
+    if (isTouchLayout() && !mgHandleTap(index)) return;
     currentOpenProjectIndex = index; history.pushState({ detail: true, projectId: data.id }, "", "#" + data.id); openDetailView(data);
   });
 });
@@ -1077,7 +1213,7 @@ gsap.ticker.add(() => {
 // Estado de reposo de la galería: fondo oscuro, tarjetas al 12vw en gris, título oculto y flotación activa.
 function resetGalleryHover() {
   clearTimeout(hoverIntentTimer); pendingHoverItem = null; hoveredItem = null;
-  if (isTouchLayout()) { lastTouchIdx = -1; syncTouchColor(); return; }
+  if (isTouchLayout()) { mgSync(); return; }
   startFloating();
   killCardLabelTweens();
 
@@ -1107,18 +1243,22 @@ if(track) {
   });
 }
 
-// Al cruzar el umbral (girar el teléfono, cambiar el tamaño de la ventana) se limpian los estilos en línea que dejó el hover de escritorio.
+// Al cruzar el umbral (girar el teléfono, cambiar el tamaño de la ventana) se desmonta el modo anterior (ScrollTrigger horizontal
+// o galería vertical), se limpian los estilos en línea que dejó el hover de escritorio y se monta el modo nuevo, sin recargar.
 touchLayoutQuery.addEventListener("change", () => {
+  if (galleryModeCtx) { galleryModeCtx.revert(); galleryModeCtx = null; }
+  unmountMobileGallery();
   floatTweens.forEach(t => t.kill()); floatTweens = [];
   clearTimeout(hoverIntentTimer); pendingHoverItem = null; hoveredItem = null;
   gsap.set(items, { clearProps: "width,filter,marginLeft,marginRight,zIndex" });
   gsap.set(track, { clearProps: "marginLeft" });
   gsap.set(document.querySelectorAll(".img-wrapper, .item-info, .explore-indicator"), { clearProps: "all" });
   if (titleContainer) gsap.set(titleContainer, { opacity: 0 });
-  lastTouchIdx = -1;
+  applyGalleryMode();
   if (currentOpenProjectIndex === null) resetGalleryHover();
   ScrollTrigger.refresh();
 });
+applyGalleryMode();
 
 // Selector de idioma: un toque abre/cierra la lista (en táctil no existe :hover) y el enlace "#" ya no manda la página arriba.
 const langBtn = document.getElementById("lang-display-btn");
@@ -1199,6 +1339,8 @@ function closeDetailView() {
       if(detailView) detailView.style.display = "none";
       if(closeBtnWrapper) closeBtnWrapper.style.display = "none";
       if(galleryView) galleryView.style.display = "block";
+      // En táctil primero se regresa a la posición guardada: así la galería vertical reabre la misma tarjeta, ya centrada.
+      if (isTouchLayout()) window.scrollTo(0, savedScrollPosition);
       resetGalleryHover();
       window.scrollTo(0, savedScrollPosition);
       const st = ScrollTrigger.getById("galleryScroll"); if(st) st.enable();
