@@ -721,7 +721,6 @@ function updateUI_Language() {
     if(!data) return;
     const cat = item.querySelector(".item-category"); if(cat) cat.innerText = data.category[currentLang];
     const tit = item.querySelector(".item-title"); if(tit) tit.innerText = data.title[currentLang];
-    const lbl = item.querySelector(".item-label"); if(lbl) lbl.innerText = data.title[currentLang];
     const exp = item.querySelector(".explore-text"); if(exp) exp.innerText = t.explore;
   });
 
@@ -823,7 +822,7 @@ if (track) {
         mediaContent += `<video src="${proj.mainImg}" loop muted playsinline preload="metadata" class="gallery-video"></video>`;
     }
 
-    return `<div class="gallery-item" data-index="${index}" data-id="${proj.id}"><div class="img-wrapper">${mediaContent}</div><div class="explore-indicator lang-wipe-target"><div class="explore-bg"></div><span class="explore-text">EXPLORE</span></div><div class="item-info"><span class="item-category lang-wipe-target">${proj.category.en}</span><h2 class="item-title lang-wipe-target">${proj.title.en}</h2></div><span class="item-label lang-wipe-target" aria-hidden="true">${proj.title.en}</span></div>`;
+    return `<div class="gallery-item" data-index="${index}" data-id="${proj.id}"><div class="img-wrapper">${mediaContent}</div><div class="explore-indicator lang-wipe-target"><div class="explore-bg"></div><span class="explore-text">EXPLORE</span></div><div class="item-info"><span class="item-category lang-wipe-target">${proj.category.en}</span><h2 class="item-title lang-wipe-target">${proj.title.en}</h2></div></div>`;
   }).join("");
 }
 
@@ -939,25 +938,74 @@ function initGalleryScroll() {
 }
 
 // ===== Galería vertical (modo táctil) =====
-// Las tarjetas van en columna con el scroll normal de la página (sin pin ni translateX). Cada tarjeta ocupa SIEMPRE el mismo alto
-// (así nada se recorre ni salta el scroll): lo que se anima es su contenido. Cerrada = la imagen recortada con clip-path a una franja
-// angosta centrada (el equivalente vertical de la tarjeta de 12vw), en gris; abierta = la tarjeta completa a color, con su video,
-// el nombre (.item-info) y el fondo con el color del proyecto. Se abre la tarjeta cuyo centro está más cerca del centro de la pantalla.
-const MG_CLOSED_CLIP = "inset(34% 0% 34% 0% round 6px)";
-const MG_OPEN_CLIP = "inset(0% 0% 0% 0% round 6px)";
-const MG_OPEN_FILTER = "grayscale(0%) brightness(1)";
+// Réplica vertical del escritorio, con el scroll normal de la página (sin pin). Cada tarjeta ocupa un espacio de alto fijo (el paso
+// entre centros, --slot-h en CSS) y NUNCA cambia su alto real, así el scroll no salta: lo que cambia en cada frame es su escala
+// (transform) y su filtro, según la distancia de su centro al centro de la pantalla:
+//  - a un paso o más del centro: escala MG_MIN_SCALE y grayscale(100%) brightness(0.6), como las tarjetas en reposo de escritorio;
+//  - en el centro: escala 1 y a color.
+// La curva es un smoothstep de la distancia medida en pasos. Como smoothstep(t) + smoothstep(1 - t) = 1, la suma de las escalas de
+// dos vecinas es siempre 1 + MG_MIN_SCALE; con un paso = (1 + MG_MIN_SCALE) / 2 del alto de la tarjeta + un hueco (ver CSS), dos
+// tarjetas nunca se enciman, ni siquiera a la mitad del camino.
+// El gesto lo maneja este código en lugar del scroll nativo con inercia (que en iOS recorría 3 o 4 tarjetas y nunca se detenía en
+// una): el dedo mueve la página 1:1 y, al soltar, se elige la tarjeta de destino según la velocidad (un swipe normal avanza una, uno
+// fuerte varias) y Lenis la centra con una animación corta. Al terminar el snap la tarjeta se "abre" (video, nombre y fondo del
+// proyecto, como el hover de escritorio); en cuanto el dedo vuelve a mover la página, se "cierra" y el fondo regresa a #141414.
+const MG_MIN_SCALE = 0.55;        // escala de las tarjetas lejos del centro (debe coincidir con el 0.775 = (1 + 0.55) / 2 de --slot-h en CSS)
 const MG_REST_FILTER = "grayscale(100%) brightness(0.6)";
-const MG_HYSTERESIS = 0.12; // fracción del alto de la tarjeta que la nueva debe ganar para quitarle el lugar a la abierta (evita parpadeos)
-const MG_SETTLE_MS = 180;   // tiempo sin scroll para considerar que la página se detuvo
-const mg = { mounted: false, active: -1, lastY: null, lastH: 0, movedAt: 0, settled: true, touch: null, prefetchTimer: null };
-const mgParts = [...items].map((el) => ({ el, wrap: el.querySelector(".img-wrapper"), info: el.querySelector(".item-info"), label: el.querySelector(".item-label"), vid: el.querySelector(".gallery-video"), poster: el.querySelector(".gallery-poster") }));
-const mgGalleryVisible = () => !!(track && track.offsetParent);
-const mgCenterOffset = (i) => { const r = items[i].getBoundingClientRect(); return r.top + r.height / 2 - window.innerHeight / 2; };
+const MG_SNAP_DURATION = 0.7;     // s: snap a la tarjeta vecina (y al tocar una tarjeta)
+const MG_SNAP_EXTRA = 0.1;        // s extra por cada tarjeta adicional en un swipe fuerte...
+const MG_SNAP_MAX = 1.0;          // ...hasta este máximo
+const MG_FLING = 0.1;             // s de "inercia": al soltar, el destino es la posición + velocidad del dedo × MG_FLING
+const MG_FLICK_SPEED = 300;       // px/s: por debajo, al soltar se centra la más cercana; por encima, avanza al menos una tarjeta
+const MG_DRAG_SLOP = 6;           // px que debe moverse el dedo para que cuente como arrastre (por debajo es un toque)
+const MG_IDLE_MS = 140;           // scroll quieto (rueda, teclado) antes de centrar la tarjeta más cercana
+const mgEaseOut = (t) => 1 - Math.pow(1 - t, 3);                                            // power3.out (al soltar el dedo)
+const mgEaseInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);  // power3.inOut (al tocar una tarjeta)
 
-function mgClosestCard() {
-  let best = -1, bestD = Infinity;
-  for (let i = 0; i < items.length; i++) { const d = Math.abs(mgCenterOffset(i)); if (d < bestD) { bestD = d; best = i; } }
-  return { best, bestD };
+const mg = { mounted: false, open: -1, centers: [], slot: 1, vh: 0, vw: 0, maxScroll: 0, lastY: null, movedAt: 0, snapping: false, snapTarget: -1, touch: null, lastTouch: null, prefetchTimer: null };
+const mgParts = [...items].map((el) => ({ el, wrap: el.querySelector(".img-wrapper"), info: el.querySelector(".item-info"), vid: el.querySelector(".gallery-video"), poster: el.querySelector(".gallery-poster"), setSX: null, setSY: null, s: -1, c: -1 }));
+const mgGalleryVisible = () => !!(track && track.offsetParent);
+const mgClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// Posición de layout (sin transforms) desde el inicio del documento.
+const mgLayoutTop = (el) => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+
+// Mide una sola vez (al montar, al volver y al cambiar el tamaño de la ventana): el centro de cada tarjeta y el paso entre ellas.
+// --mg-vh es el alto real de la ventana: así el relleno de la pista deja la primera y la última tarjeta exactamente al centro.
+function mgMeasure() {
+  mg.vh = window.innerHeight; mg.vw = window.innerWidth;
+  track.style.setProperty("--mg-vh", mg.vh + "px");
+  mg.centers = mgParts.map((p) => mgLayoutTop(p.el) + p.el.offsetHeight / 2);
+  mg.slot = mg.centers.length > 1 ? mg.centers[1] - mg.centers[0] : 1;
+  mg.maxScroll = Math.max(0, document.documentElement.scrollHeight - mg.vh);
+}
+const mgTargetY = (i) => mgClamp(Math.round(mg.centers[i] - mg.vh / 2), 0, mg.maxScroll);
+const mgFloatIndex = (y) => (y + mg.vh / 2 - mg.centers[0]) / mg.slot;
+const mgNearest = (y) => mgClamp(Math.round(mgFloatIndex(y)), 0, mgParts.length - 1);
+
+// Un solo paso por frame: escala (gsap.quickSetter de scaleX/scaleY, sin crear tweens; pasa por la caché de transform de GSAP,
+// así se combina con el giro de los modales) y filtro de cada tarjeta. Solo escribe lo que cambió
+// (el filtro va cuantizado en 40 pasos para no repintar en cada frame). Con "reducir movimiento" no hay escala continua:
+// la tarjeta más cercana al centro está a escala 1 y las demás a MG_MIN_SCALE.
+function mgRender(force) {
+  const mid = window.scrollY + mg.vh / 2, near = FX_REDUCED_MOTION ? mgNearest(window.scrollY) : -1;
+  for (let i = 0; i < mgParts.length; i++) {
+    const p = mgParts[i];
+    const t = Math.min(1, Math.abs(mg.centers[i] - mid) / mg.slot);
+    const k = FX_REDUCED_MOTION ? (i === near ? 0 : 1) : t * t * (3 - 2 * t); // 0 = en el centro, 1 = a un paso o más
+    const s = Math.round((1 - (1 - MG_MIN_SCALE) * k) * 1000) / 1000;
+    if (force || s !== p.s) { p.s = s; p.setSX(s); p.setSY(s); }
+    const c = Math.round((1 - k) * 40) / 40;
+    if (force || c !== p.c) { p.c = c; p.wrap.style.filter = c >= 1 ? "none" : c <= 0 ? MG_REST_FILTER : `grayscale(${100 - c * 100}%) brightness(${0.6 + 0.4 * c})`; }
+  }
+}
+
+// Fondo: #141414 mientras se hace scroll; el color del proyecto solo con una tarjeta abierta. --mg-bg lo usan los degradados
+// del header y de .footer-links (CSS) para que sigan al fondo con la misma transición.
+function mgSetBg(color) {
+  if (!bgLayer || currentOpenProjectIndex !== null) return;
+  gsap.killTweensOf(bgLayer);
+  bgLayer.style.backgroundColor = color;
+  document.documentElement.style.setProperty("--mg-bg", color);
 }
 
 function mgStopVideo(p) {
@@ -965,108 +1013,186 @@ function mgStopVideo(p) {
   if (p.poster) p.poster.style.opacity = 1;
 }
 
-// Abre o cierra una tarjeta. Mismas duraciones y curvas que el hover de escritorio (0.8s power4.out; etiquetas 0.4s).
-function mgSetCard(i, open, instant) {
+// Cerrar: se oculta el nombre (0.4s, como escritorio), se pausa el video, vuelve el póster y el fondo regresa a #141414.
+function mgClose(instant) {
+  const i = mg.open;
+  if (i < 0) return;
+  mg.open = -1;
+  clearTimeout(mg.prefetchTimer);
   const p = mgParts[i];
-  if (!p) return;
-  gsap.killTweensOf([p.wrap, p.info, p.label]);
-  const clip = open ? MG_OPEN_CLIP : MG_CLOSED_CLIP, filter = open ? MG_OPEN_FILTER : MG_REST_FILTER;
-  if (instant || FX_REDUCED_MOTION) {
-    gsap.set(p.wrap, { clipPath: clip, webkitClipPath: clip, filter });
-    if (p.info) gsap.set(p.info, { opacity: open ? 1 : 0, y: open ? 0 : 20 });
-    if (p.label) gsap.set(p.label, { opacity: open ? 0 : 1 });
-  } else {
-    gsap.to(p.wrap, { clipPath: clip, webkitClipPath: clip, filter, duration: 0.8, ease: "power4.out" });
-    if (p.info) gsap.to(p.info, open ? { opacity: 1, y: 0, duration: 0.5, delay: 0.1, ease: "power4.out" } : { opacity: 0, y: 20, duration: 0.4, ease: "power4.out" });
-    if (p.label) gsap.to(p.label, { opacity: open ? 0 : 1, duration: 0.4, ease: "power4.out" });
-  }
-  p.el.classList.toggle("is-open", open);
-  if (!open) { mgStopVideo(p); return; }
-  // Solo el video de la tarjeta abierta se reproduce; con "reducir movimiento" se queda el póster (sin autoplay).
+  p.el.classList.remove("is-open");
+  gsap.killTweensOf(p.info);
+  if (instant || FX_REDUCED_MOTION) gsap.set(p.info, { opacity: 0, y: 20 });
+  else gsap.to(p.info, { opacity: 0, y: 20, duration: 0.4, ease: "power4.out" });
+  mgStopVideo(p);
+  mgSetBg("#141414");
+}
+
+// Abrir (solo con la tarjeta ya centrada y la página quieta): nombre y categoría (mismas curvas que el hover de escritorio),
+// video en lugar del póster (sin autoplay con "reducir movimiento") y el fondo con el color del proyecto.
+function mgOpen(i, instant) {
+  if (i < 0 || i === mg.open) return;
+  if (mg.open >= 0) mgClose(true);
+  mg.open = i;
+  const p = mgParts[i];
+  p.el.classList.add("is-open");
+  gsap.killTweensOf(p.info);
+  if (instant || FX_REDUCED_MOTION) gsap.set(p.info, { opacity: 1, y: 0 });
+  else gsap.to(p.info, { opacity: 1, y: 0, duration: 0.5, delay: 0.1, ease: "power4.out" });
   if (p.vid && !FX_REDUCED_MOTION) {
     p.vid.currentTime = 0;
-    p.vid.play().then(() => { if (mg.active !== i || !mg.mounted) { mgStopVideo(p); return; } p.vid.style.opacity = 1; if (p.poster) p.poster.style.opacity = 0; }).catch(() => {});
+    p.vid.play().then(() => { if (mg.open !== i || !mg.mounted) { mgStopVideo(p); return; } p.vid.style.opacity = 1; if (p.poster) p.poster.style.opacity = 0; }).catch(() => {});
   }
+  mgSetBg(projectsData[i].color);
+  // Las imágenes del detalle se precargan solo si la tarjeta se queda abierta un momento.
+  mg.prefetchTimer = setTimeout(() => { if (mg.open === i) prefetchProject(projectsData[i]); }, 700);
 }
 
-function mgActivate(i, instant) {
-  if (i < 0 || i === mg.active) return;
-  const prev = mg.active;
-  mg.active = i;
-  if (prev >= 0) mgSetCard(prev, false, instant);
-  mgSetCard(i, true, instant);
-  if (bgLayer && currentOpenProjectIndex === null) { gsap.killTweensOf(bgLayer); bgLayer.style.backgroundColor = projectsData[i].color; }
-  // Las imágenes del detalle se precargan solo si la tarjeta se queda abierta un momento (no al pasar de largo con el dedo).
-  clearTimeout(mg.prefetchTimer);
-  mg.prefetchTimer = setTimeout(() => { if (mg.active === i) prefetchProject(projectsData[i]); }, 700);
-}
-
-// Se llama en cada tick de GSAP en modo táctil; solo trabaja cuando cambia el scroll o el alto de la ventana. Mientras la página
-// se mueve, la abierta solo cede su lugar si otra le gana por un margen (histéresis, sin parpadeos entre dos tarjetas); cuando el
-// scroll se detiene, se abre siempre la que quedó más cerca del centro.
-function updateMobileGallery() {
-  if (!mg.mounted || currentOpenProjectIndex !== null || !mgGalleryVisible()) return;
-  const y = window.scrollY, h = window.innerHeight, now = performance.now();
-  if (y === mg.lastY && h === mg.lastH) {
-    if (mg.settled || now - mg.movedAt < MG_SETTLE_MS) return;
-    mg.settled = true;
-    mgActivate(mgClosestCard().best);
+// Lleva la tarjeta i al centro y la abre al llegar. Con "reducir movimiento" el salto es directo.
+function mgSnapTo(i, easing) {
+  i = mgClamp(i, 0, mgParts.length - 1);
+  const y = mgTargetY(i), from = window.scrollY;
+  mgClose();
+  mg.snapTarget = i;
+  if (FX_REDUCED_MOTION || Math.abs(from - y) < 1) {
+    mg.snapping = false;
+    if (Math.abs(from - y) >= 1) window.scrollTo(0, y);
+    mg.lastY = window.scrollY; mgRender(); mgOpen(i);
     return;
   }
-  if (mg.lastY !== null) { mg.movedAt = now; mg.settled = false; }
-  mg.lastY = y; mg.lastH = h;
-  const { best, bestD } = mgClosestCard();
-  if (best < 0 || best === mg.active) return;
-  if (mg.active >= 0 && Math.abs(mgCenterOffset(mg.active)) - bestD < items[mg.active].offsetHeight * MG_HYSTERESIS) return;
-  mgActivate(best);
+  mg.snapping = true;
+  const cards = Math.max(1, Math.round(Math.abs(y - from) / mg.slot));
+  const duration = Math.min(MG_SNAP_MAX, MG_SNAP_DURATION + MG_SNAP_EXTRA * (cards - 1));
+  lenis.scrollTo(y, { duration, easing: easing || mgEaseOut, onComplete: () => {
+    if (!mg.snapping || mg.snapTarget !== i) return;
+    mg.snapping = false;
+    if (Math.abs(window.scrollY - y) >= 1) window.scrollTo(0, y);
+    mg.lastY = window.scrollY; mgRender(); mgOpen(i);
+  } });
+}
+const mgSettle = () => mgSnapTo(mgNearest(window.scrollY), mgEaseInOut);
+
+// Se llama en cada tick de GSAP en modo táctil. Si cambió el scroll, actualiza escala y filtro. Si la página se movió por otro
+// medio que no es el dedo (rueda en una ventana angosta, teclado) y se quedó quieta MG_IDLE_MS, centra la tarjeta más cercana.
+function updateMobileGallery() {
+  if (!mg.mounted || currentOpenProjectIndex !== null || !mgGalleryVisible()) return;
+  if (window.innerHeight !== mg.vh || window.innerWidth !== mg.vw) { mgSync(); return; }
+  const y = window.scrollY, now = performance.now();
+  if (y !== mg.lastY) {
+    mg.lastY = y; mg.movedAt = now; mgRender();
+    if (!mg.snapping && mg.open >= 0 && Math.abs(y - mgTargetY(mg.open)) > 2) mgClose();
+    return;
+  }
+  if (mg.open < 0 && !mg.snapping && !mg.touch && now - mg.movedAt > MG_IDLE_MS && !lenis.isStopped) mgSettle();
 }
 
-// Estado de la galería al entrar en modo táctil, al volver del detalle o de un modal: todas cerradas menos la del centro
-// (o la que estaba abierta), sin animación para que no haya parpadeos.
+// Estado al entrar en modo táctil, al cargar, al volver del detalle o al cambiar el tamaño: se centra (sin animación) la tarjeta
+// que estaba abierta, o la más cercana, y se abre.
 function mgSync() {
   if (!mg.mounted || !mgGalleryVisible()) return;
-  const keep = mg.active >= 0 ? mg.active : mgClosestCard().best;
-  mg.active = -1;
-  mgParts.forEach((_, i) => { if (i !== keep) mgSetCard(i, false, true); });
-  mg.lastY = window.scrollY; mg.lastH = window.innerHeight; mg.settled = true;
-  mgActivate(keep, true);
+  mgMeasure();
+  const keep = mg.open >= 0 ? mg.open : mgNearest(window.scrollY);
+  mg.snapping = false; mg.touch = null;
+  mgClose(true);
+  window.scrollTo(0, mgTargetY(keep));
+  mg.lastY = window.scrollY; mg.movedAt = 0;
+  mgRender(true);
+  mgOpen(keep, true);
 }
 
 function mountMobileGallery() {
-  mg.mounted = true; mg.active = -1; mg.lastY = null;
-  mgParts.forEach((_, i) => mgSetCard(i, false, true));
+  // Los setters se crean aquí (no al cargar): crearlos ya escribe estilos en línea, y el escritorio debe quedar intacto.
+  mgParts.forEach((p) => { if (!p.setSX) { p.setSX = gsap.quickSetter(p.el, "scaleX"); p.setSY = gsap.quickSetter(p.el, "scaleY"); } });
+  mg.mounted = true; mg.open = -1; mg.lastY = null;
   mgSync();
 }
 
 function unmountMobileGallery() {
   if (!mg.mounted) return;
-  mg.mounted = false; mg.active = -1; mg.lastY = null;
+  mgClose(true);
+  mg.mounted = false; mg.open = -1; mg.lastY = null; mg.snapping = false; mg.touch = null;
   mgParts.forEach((p) => {
-    gsap.killTweensOf([p.wrap, p.info, p.label]);
-    gsap.set([p.wrap, p.info, p.label].filter(Boolean), { clearProps: "all" });
+    gsap.killTweensOf(p.info);
+    gsap.set(p.el, { clearProps: "transform,translate,rotate,scale" });
+    gsap.set(p.info, { clearProps: "all" });
+    p.wrap.style.removeProperty("filter");
     mgStopVideo(p);
     p.el.classList.remove("is-open");
     if (p.vid) p.vid.style.removeProperty("opacity");
     if (p.poster) p.poster.style.removeProperty("opacity");
+    p.s = p.c = -1;
   });
+  if (track) track.style.removeProperty("--mg-vh");
+  document.documentElement.style.removeProperty("--mg-bg");
   if (bgLayer && currentOpenProjectIndex === null) bgLayer.style.backgroundColor = "#141414";
 }
 
-// Toques: tocar una tarjeta cerrada la lleva al centro (y así se abre); tocar la abierta abre el detalle. Un toque que llega
-// mientras la página aún se desliza o después de arrastrar el dedo no abre nada.
+// ----- Gesto táctil -----
+// Solo en la galería (sin detalle, sin modales, sin preloader). Un segundo dedo (zoom) se deja al navegador.
+const mgCanGesture = () => mg.mounted && currentOpenProjectIndex === null && !activeModal && !modalBusy && !lenis.isStopped && mgGalleryVisible();
+
+window.addEventListener("touchstart", (e) => {
+  if (e.touches.length !== 1 || !mgCanGesture()) { mg.touch = null; return; }
+  const p = e.touches[0], now = performance.now();
+  // Un dedo que llega mientras la página aún se mueve la detiene ahí (y ese toque no abre nada).
+  const interrupted = mg.snapping || now - mg.movedAt < 120;
+  if (mg.snapping) { mg.snapping = false; lenis.scrollTo(window.scrollY, { immediate: true }); }
+  mg.touch = { x0: p.clientX, y0: p.clientY, scroll0: window.scrollY, moved: false, interrupted, samples: [{ t: now, y: p.clientY }] };
+}, { passive: true });
+
+window.addEventListener("touchmove", (e) => {
+  const t = mg.touch;
+  if (!t) return;
+  if (e.touches.length !== 1 || !mgCanGesture()) { mg.touch = null; return; }
+  e.preventDefault();
+  const p = e.touches[0], now = performance.now();
+  t.samples.push({ t: now, y: p.clientY }); if (t.samples.length > 8) t.samples.shift();
+  if (!t.moved) {
+    if (Math.abs(p.clientY - t.y0) < MG_DRAG_SLOP && Math.abs(p.clientX - t.x0) < MG_DRAG_SLOP) return;
+    t.moved = true; t.y0 = p.clientY; t.scroll0 = window.scrollY;
+    mgClose();
+  }
+  window.scrollTo(0, mgClamp(t.scroll0 - (p.clientY - t.y0), 0, mg.maxScroll));
+}, { passive: false });
+
+function mgRelease() {
+  const t = mg.touch;
+  mg.touch = null;
+  if (!t) return;
+  t.end = performance.now(); mg.lastTouch = t;
+  if (!mgCanGesture()) return;
+  if (!t.moved) { if (t.interrupted) mgSettle(); return; }
+  // Velocidad del scroll (px/s) con los últimos ~100 ms del dedo; si el dedo se quedó quieto antes de soltar, es 0.
+  const s = t.samples, last = s[s.length - 1];
+  let v = 0;
+  if (t.end - last.t < 80) {
+    let first = last;
+    for (let k = s.length - 1; k >= 0 && last.t - s[k].t <= 100; k--) first = s[k];
+    if (last.t > first.t) v = -(last.y - first.y) / (last.t - first.t) * 1000;
+  }
+  const f = mgFloatIndex(window.scrollY);
+  let target;
+  if (Math.abs(v) < MG_FLICK_SPEED) target = Math.round(f);
+  else {
+    const projected = Math.round(f + (v * MG_FLING) / mg.slot);
+    target = v > 0 ? Math.max(Math.floor(f) + 1, projected) : Math.min(Math.ceil(f) - 1, projected);
+  }
+  mgSnapTo(target, mgEaseOut);
+}
+window.addEventListener("touchend", mgRelease, { passive: true });
+window.addEventListener("touchcancel", mgRelease, { passive: true });
+
+// Toques: tocar una tarjeta no centrada la lleva al centro (y ahí se abre); tocar la abierta abre el detalle. Un toque que
+// detuvo la página en movimiento, o que fue un arrastre, no abre nada.
 function mgHandleTap(i) {
   if (!mg.mounted) return true;
-  const t = mg.touch;
-  if (t && (t.moved || Math.abs(window.scrollY - t.y) > 10)) return false;
-  if (performance.now() - mg.movedAt < 120 || lenis.isStopped) return false;
-  if (i === mg.active) return true;
-  const target = window.scrollY + mgCenterOffset(i);
-  if (FX_REDUCED_MOTION) lenis.scrollTo(target, { immediate: true }); else lenis.scrollTo(target, { duration: 1.1 });
+  const t = mg.lastTouch;
+  if (t && (t.moved || t.interrupted) && performance.now() - t.end < 600) return false;
+  if (mg.snapping) return false;
+  if (i === mg.open) return true;
+  if (Math.abs(mgTargetY(i) - window.scrollY) < 2) { mgOpen(i); return true; }
+  mgSnapTo(i, mgEaseInOut);
   return false;
-}
-if (track) {
-  track.addEventListener("touchstart", (e) => { const p = e.touches[0]; mg.touch = { x: p.clientX, y0: p.clientY, y: window.scrollY, moved: false }; }, { passive: true });
-  track.addEventListener("touchmove", (e) => { const t = mg.touch, p = e.touches[0]; if (t && (Math.abs(p.clientX - t.x) > 10 || Math.abs(p.clientY - t.y0) > 10)) t.moved = true; }, { passive: true });
 }
 
 // Monta el modo que corresponde (escritorio horizontal o táctil vertical) y desmonta el otro por completo.
@@ -1180,6 +1306,8 @@ items.forEach((item, index) => {
   item.addEventListener("mouseenter", () => queueHover(item, data));
 
   item.addEventListener("mouseleave", () => {
+    // En táctil el navegador emula mouseleave al tocar otra cosa: no debe detener el video de la tarjeta abierta.
+    if (isTouchLayout()) return;
     clearTimeout(hoverIntentTimer);
     if (pendingHoverItem === item) pendingHoverItem = null;
     if (hoveredItem === item) hoveredItem = null;
@@ -1339,10 +1467,9 @@ function closeDetailView() {
       if(detailView) detailView.style.display = "none";
       if(closeBtnWrapper) closeBtnWrapper.style.display = "none";
       if(galleryView) galleryView.style.display = "block";
-      // En táctil primero se regresa a la posición guardada: así la galería vertical reabre la misma tarjeta, ya centrada.
-      if (isTouchLayout()) window.scrollTo(0, savedScrollPosition);
-      resetGalleryHover();
-      window.scrollTo(0, savedScrollPosition);
+      // En táctil la galería vertical vuelve a centrar y abrir la misma tarjeta (mgSync, vía resetGalleryHover).
+      if (isTouchLayout()) resetGalleryHover();
+      else { resetGalleryHover(); window.scrollTo(0, savedScrollPosition); }
       const st = ScrollTrigger.getById("galleryScroll"); if(st) st.enable();
       
       gsap.to(track, { scale: 1, filter: "blur(0px)", opacity: 1, duration: 1.2, ease: "power4.out" });
@@ -1464,7 +1591,7 @@ function closeFlipModal(modal, { onHide, onClosed } = {}) {
   if (!modal || modalBusy || activeModal !== modal) return;
   modalBusy = true;
   const wrapper = modal.querySelector(".about-wrapper");
-  const tl = gsap.timeline({ onComplete: () => { modalBusy = false; activeModal = null; lenis.start(); gsap.set(items, { clearProps: "rotationY,transformPerspective" }); gsap.set(wrapper, { clearProps: "all" }); if (onClosed) onClosed(); } });
+  const tl = gsap.timeline({ onComplete: () => { modalBusy = false; activeModal = null; lenis.start(); gsap.set(items, { clearProps: "rotationY,transformPerspective" }); if (mg.mounted) mgRender(true); gsap.set(wrapper, { clearProps: "all" }); if (onClosed) onClosed(); } });
   tl.to(wrapper, { rotationY: 90, duration: 0.5, ease: "power2.in" }, 0)
     .add(() => {
       modal.style.display = "none"; modal.setAttribute("aria-hidden", "true"); gsap.set(modal, { opacity: 0 });
