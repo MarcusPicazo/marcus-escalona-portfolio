@@ -229,7 +229,7 @@ const resourcesData = [
   {
     id: "landing-cinematica",
     url: "https://github.com/MarcusPicazo/claude-skills/tree/main/landing-cinematica",
-    gif: null, // Pendiente: "assets/claude-skills/landing-cinematica.gif"
+    gif: "assets/claude-skills/landing-cinematica.gif",
     desc: {
       en: "Scroll-driven animated landing pages in two styles: product / startup and cinematic walkthrough.",
       es: "Landings animadas por scroll en dos estilos: producto / startup y recorrido cinematográfico.",
@@ -252,7 +252,7 @@ const resourcesData = [
   {
     id: "experiencia-3d-educativa",
     url: "https://github.com/MarcusPicazo/claude-skills/tree/main/experiencia-3d-educativa",
-    gif: null, // Pendiente: "assets/claude-skills/experiencia-3d-educativa.gif"
+    gif: "assets/claude-skills/experiencia-3d-educativa.gif",
     desc: {
       en: "Turns a class topic into an interactive 3D web experience with a quiz.",
       es: "Convierte un tema de clase en una experiencia web 3D interactiva con quiz.",
