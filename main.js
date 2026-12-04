@@ -184,26 +184,22 @@ const experienceData = [
 ];
 const educationData = {
   "en": [
-    ["Completed", "B.Sc. Music & Innovation, Universidad Panamericana"],
-    ["In progress", "B.Eng. Computer Systems · expected March 2027"],
+    ["Completed", "B.Eng. Computer Systems · B.Sc. Music & Innovation, Universidad Panamericana"],
     ["Coursework", "B.Sc. Physics, Universidad Autónoma Metropolitana (through final year)"],
     ["Certifications", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ],
   "es": [
-    ["Concluida", "Licenciatura en Música e Innovación, Universidad Panamericana"],
-    ["En curso", "Ingeniería en Sistemas Computacionales · termina en marzo de 2027"],
+    ["Concluidas", "Ingeniería en Sistemas Computacionales · Licenciatura en Música e Innovación, Universidad Panamericana"],
     ["Estudios", "Licenciatura en Física, Universidad Autónoma Metropolitana (hasta último año)"],
     ["Certificaciones", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ],
   "it": [
-    ["Completata", "Laurea in Musica e Innovazione, Universidad Panamericana"],
-    ["In corso", "Ingegneria dei Sistemi Informatici · conclusione prevista a marzo 2027"],
+    ["Completate", "Ingegneria dei Sistemi Informatici · Laurea in Musica e Innovazione, Universidad Panamericana"],
     ["Studi", "Laurea in Fisica, Universidad Autónoma Metropolitana (fino all'ultimo anno)"],
     ["Certificazioni", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ],
   "ca": [
-    ["Completat", "Grau en Música i Innovació, Universidad Panamericana"],
-    ["En curs", "Enginyeria de Sistemes Computacionals · finalitza el març de 2027"],
+    ["Completats", "Enginyeria de Sistemes Computacionals · Grau en Música i Innovació, Universidad Panamericana"],
     ["Estudis", "Grau en Física, Universidad Autónoma Metropolitana (fins a l'últim curs)"],
     ["Certificacions", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ]
