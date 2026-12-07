@@ -3,12 +3,12 @@
 Review articles in physics, each in English and Spanish.
 Artículos de revisión en física, cada uno en inglés y en español.
 
-| Article | Version | Pages | PDF |
-| --- | --- | --- | --- |
-| Planet Formation: From Collapsing Cloud Cores to Mature Planetary Systems | 1.1 (Dec 2026) | 25 | [EN](planet-formation/planet-formation-review-v1.1-en.pdf) |
-| Formación planetaria: de los núcleos de nubes en colapso a los sistemas planetarios maduros | 1.1 (dic 2026) | 26 | [ES](planet-formation/formacion-planetaria-revision-v1.1-es.pdf) |
-| Gravitational Waves: From Einstein’s Equations to Detection | 1.0 (Dec 2026) | 12 | [EN](gravitational-waves/gravitational-waves-review-v1.0-en.pdf) |
-| Ondas gravitacionales: de las ecuaciones de Einstein a la detección | 1.0 (dic 2026) | 13 | [ES](gravitational-waves/ondas-gravitacionales-revision-v1.0-es.pdf) |
+| Article | Version | Pages | PDF | DOI |
+| --- | --- | --- | --- | --- |
+| Planet Formation: From Collapsing Cloud Cores to Mature Planetary Systems | 1.1 (Dec 2026) | 25 | [EN](planet-formation/planet-formation-review-v1.1-en.pdf) | [10.5281/zenodo.24948204](https://doi.org/10.5281/zenodo.24948204) |
+| Formación planetaria: de los núcleos de nubes en colapso a los sistemas planetarios maduros | 1.1 (dic 2026) | 26 | [ES](planet-formation/formacion-planetaria-revision-v1.1-es.pdf) | [10.5281/zenodo.24948204](https://doi.org/10.5281/zenodo.24948204) |
+| Gravitational Waves: From Einstein’s Equations to Detection | 1.0 (Dec 2026) | 12 | [EN](gravitational-waves/gravitational-waves-review-v1.0-en.pdf) | [10.5281/zenodo.24948144](https://doi.org/10.5281/zenodo.24948144) |
+| Ondas gravitacionales: de las ecuaciones de Einstein a la detección | 1.0 (dic 2026) | 13 | [ES](gravitational-waves/ondas-gravitacionales-revision-v1.0-es.pdf) | [10.5281/zenodo.24948144](https://doi.org/10.5281/zenodo.24948144) |
 
 ## Planet Formation (v1.1)
 

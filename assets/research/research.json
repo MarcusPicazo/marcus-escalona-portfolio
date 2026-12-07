@@ -1,6 +1,6 @@
 {
   "author": "Marcus Escalona",
-  "updated": "2026-12-03",
+  "updated": "2026-12-07",
   "articles": [
     {
       "id": "planet-formation",
@@ -11,7 +11,8 @@
       "pages": { "en": 25, "es": 26 },
       "figures": 15,
       "references": 107,
-      "doi": null,
+      "doi": "10.5281/zenodo.24948204",
+      "zenodo": "https://zenodo.org/records/24948205",
       "title": {
         "en": "Planet Formation: From Collapsing Cloud Cores to Mature Planetary Systems",
         "es": "Formación planetaria: de los núcleos de nubes en colapso a los sistemas planetarios maduros",
@@ -44,7 +45,8 @@
       "pages": { "en": 12, "es": 13 },
       "figures": 4,
       "references": 17,
-      "doi": null,
+      "doi": "10.5281/zenodo.24948144",
+      "zenodo": "https://zenodo.org/records/24948145",
       "title": {
         "en": "Gravitational Waves: From Einstein’s Equations to Detection",
         "es": "Ondas gravitacionales: de las ecuaciones de Einstein a la detección",
