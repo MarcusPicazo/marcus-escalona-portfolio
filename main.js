@@ -276,6 +276,29 @@ const resourcesData = [
       it: "Demo: esploratore 3D del sistema solare interno; si trascina il modello per ruotarlo, si tocca la Terra per aprire il suo pannello e si risponde a una domanda del quiz toccando Mercurio.",
       ca: "Demo: explorador 3D del sistema solar interior; s'arrossega el model per girar-lo, es toca la Terra per obrir el seu panell de dades i es respon una pregunta del qüestionari tocant Mercuri."
     }
+  },
+  {
+    id: "landing-startup",
+    url: "https://github.com/MarcusPicazo/claude-skills/tree/main/landing-startup",
+    gif: "assets/claude-skills/landing-startup.gif",
+    desc: {
+      en: "Startup landing pages in the style of apptaylor.com: WebGL background, bento ecosystem, sourced problem figures, traction counters, 3D word spiral, team, platform downloads and Data Room. Bilingual ES/EN, no build step, with a Playwright checker included.",
+      es: "Landings de startup al estilo de apptaylor.com: fondo WebGL, ecosistema en bento, cifras del problema con fuentes, contadores de tracción, espiral 3D de palabras, equipo, descargas por plataforma y Data Room. Bilingüe ES/EN, sin build y con un verificador de Playwright incluido.",
+      it: "Landing page per startup nello stile di apptaylor.com: sfondo WebGL, ecosistema a bento, dati sul problema con fonti, contatori di trazione, spirale 3D di parole, team, download per piattaforma e Data Room. Bilingue ES/EN, senza build e con un verificatore Playwright incluso.",
+      ca: "Landings de startup a l'estil d'apptaylor.com: fons WebGL, ecosistema en bento, xifres del problema amb fonts, comptadors de tracció, espiral 3D de paraules, equip, descàrregues per plataforma i Data Room. Bilingüe ES/EN, sense build i amb un verificador de Playwright inclòs."
+    },
+    example: {
+      en: "“Build a landing like Taylor's for my neighborhood compost app, with a waitlist, team and Android download.”",
+      es: "“Hazme una landing como la de Taylor para mi app de composta vecinal, con lista de espera, equipo y descarga para Android.”",
+      it: "“Creami una landing come quella di Taylor per la mia app di compostaggio di quartiere, con lista d'attesa, team e download per Android.”",
+      ca: "“Fes-me una landing com la de Taylor per a la meva app de compost veïnal, amb llista d'espera, equip i descàrrega per a Android.”"
+    },
+    alt: {
+      en: "Demo: a landing page built with the skill for Brizna, a fictional neighborhood compost app, scrolling over a live green WebGL background: hero with a phone mockup of the app, short phrases over a video of a sprouting plant, the ecosystem bento, a text-only manifesto, problem cards still waiting for a sourced figure, technology, a section for organizations, a 3D word spiral, the team, downloads by platform, and the Data Room.",
+      es: "Demo: landing hecha con la skill para Brizna, una app ficticia de composta vecinal, recorrida con scroll sobre un fondo WebGL verde en movimiento: hero con un mockup de celular de la app, frases cortas sobre un video de una planta que brota, el ecosistema en bento, un manifiesto solo de texto, tarjetas del problema esperando una cifra con fuente, tecnología, una sección para organizaciones, una espiral 3D de palabras, el equipo, descargas por plataforma y el Data Room.",
+      it: "Demo: landing page creata con la skill per Brizna, un'app fittizia di compostaggio di quartiere, percorsa con lo scroll su uno sfondo WebGL verde in movimento: hero con il mockup di un telefono con l'app, frasi brevi su un video di una pianta che germoglia, l'ecosistema a bento, un manifesto di solo testo, schede del problema in attesa di un dato con fonte, tecnologia, una sezione per le organizzazioni, una spirale 3D di parole, il team, i download per piattaforma e il Data Room.",
+      ca: "Demo: landing feta amb la skill per a Brizna, una app fictícia de compost veïnal, recorreguda amb scroll sobre un fons WebGL verd en moviment: hero amb un mockup de mòbil de l'app, frases curtes sobre un vídeo d'una planta que brota, l'ecosistema en bento, un manifest només de text, targetes del problema esperant una xifra amb font, tecnologia, una secció per a organitzacions, una espiral 3D de paraules, l'equip, descàrregues per plataforma i el Data Room."
+    }
   }
 ];
 
