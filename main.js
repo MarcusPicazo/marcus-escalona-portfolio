@@ -640,7 +640,8 @@ const researchDocLang = () => (currentLang === "es" ? "es" : "en");
 function researchCitation(a) {
   const lang = researchDocLang();
   const year = String(a.date || a.firstPublished || "").slice(0, 4);
-  return `Escalona, M. (${year}). ${a.title[lang] || a.title.en}. ${lang === "es" ? "Versión" : "Version"} ${a.version}.`;
+  const doi = a.doi ? String(a.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//i, "") : null;
+  return `Escalona, M. (${year}). ${a.title[lang] || a.title.en}. ${lang === "es" ? "Versión" : "Version"} ${a.version}.${doi ? ` Zenodo. https://doi.org/${doi}` : ""}`;
 }
 function researchDate(a) {
   const [y, m] = String(a.date || "").split("-").map(Number);
