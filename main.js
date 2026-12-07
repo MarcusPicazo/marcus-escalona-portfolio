@@ -188,25 +188,25 @@ const experienceData = [
 ];
 const educationData = {
   "en": [
-    ["Completed", "B.Eng. Computer Systems"],
+    ["Expected Mar 2027", "B.Eng. Systems Engineering, Universidad de México y España (UEM)"],
     ["Completed", "B.Sc. Music & Innovation, Universidad Panamericana"],
     ["Coursework", "B.Sc. Physics, Universidad Autónoma Metropolitana (through final year)"],
     ["Certifications", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ],
   "es": [
-    ["Concluida", "Ingeniería en Sistemas Computacionales"],
+    ["Concluye mar 2027", "Ingeniería en Sistemas, Universidad de México y España (UEM)"],
     ["Concluida", "Licenciatura en Música e Innovación, Universidad Panamericana"],
     ["Estudios", "Licenciatura en Física, Universidad Autónoma Metropolitana (hasta último año)"],
     ["Certificaciones", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ],
   "it": [
-    ["Completata", "Ingegneria dei Sistemi Informatici"],
+    ["Prevista mar 2027", "Ingegneria dei Sistemi, Universidad de México y España (UEM)"],
     ["Completata", "Laurea in Musica e Innovazione, Universidad Panamericana"],
     ["Studi", "Laurea in Fisica, Universidad Autónoma Metropolitana (fino all'ultimo anno)"],
     ["Certificazioni", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
   ],
   "ca": [
-    ["Completat", "Enginyeria de Sistemes Computacionals"],
+    ["Prevista març 2027", "Enginyeria de Sistemes, Universidad de México y España (UEM)"],
     ["Completat", "Grau en Música i Innovació, Universidad Panamericana"],
     ["Estudis", "Grau en Física, Universidad Autónoma Metropolitana (fins a l'últim curs)"],
     ["Certificacions", "IBM Full Stack Developer · IBM Machine Learning & Python · Google Digital Marketing · EF SET C2 English"]
